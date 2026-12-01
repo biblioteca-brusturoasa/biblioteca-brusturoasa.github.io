@@ -19,6 +19,10 @@ button{background:#ab432f;color:#fff;font:700 1rem system-ui;border:0;border-rad
 button:disabled{opacity:.6;cursor:wait}a{color:#174e3e}#status{padding:10px;border-radius:6px;margin:12px 0}#status:empty{display:none}
 #status[data-kind="error"]{background:#fff1ec;color:#872f22}#status[data-kind="success"]{background:#e6f5ec;color:#174e3e}
 .nota{font-size:.9rem;color:#52655f}form[hidden],div[hidden]{display:none!important}
+
+/* Accesibilitate: indicator de focalizare cu contur dublu, vizibil pe fundaluri deschise și închise. */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #185a9d;outline-offset:3px;box-shadow:0 0 0 2px #fff}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
 </style>
 </head>
 <body>

@@ -136,9 +136,14 @@ h3{font-size:25px;color:var(--green)}
 .schedule div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
 .schedule dd{margin:0;text-align:right}
 .info-list h3{font-size:20px;margin:16px 0 4px}
-.media-player{background:#101c17;border-radius:5px;overflow:hidden;aspect-ratio:16/9;width:100%;margin:12px 0}
+.media-player{background:#101c17;border-radius:5px;overflow:hidden;aspect-ratio:16/9;width:100%;max-width:100%;min-width:0;margin:12px auto;position:relative}
+.media-player.is-portrait{aspect-ratio:9/16;width:min(100%,360px)}
+.media-player video{object-fit:contain;background:#101c17}
+#video-grid,#live-grid{grid-template-columns:minmax(0,1fr);justify-items:center;gap:18px}
+#video-grid>.media-card,#live-grid>.media-card{width:100%;min-width:0;max-width:860px;box-sizing:border-box}
+#video-grid>.empty,#live-grid>.empty{width:100%}
 .media-player video,.media-player iframe{border:0;display:block;width:100%;height:100%}
-.media-player:fullscreen{border-radius:0;margin:0;width:100%;height:100%;background:#000}
+.media-player:fullscreen,.media-player.is-portrait:fullscreen{border-radius:0;margin:0;width:100%;max-width:none;height:100%;aspect-ratio:auto;background:#000}
 .video-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0}
 .media-card{max-width:860px}
 .policy-main{max-width:880px}
@@ -221,6 +226,10 @@ html.sync-loading main,html.sync-loading .agenda-strip{visibility:hidden}
 body.maintenance main,body.maintenance .agenda-strip{display:none!important}
 body.maintenance .maintenance-view{display:block!important}
 .sync-alert{padding:10px 14px;background:#fff0dc;color:#634521;text-align:center}
+
+/* Accesibilitate: indicator de focalizare cu contur dublu, vizibil pe fundaluri deschise și închise. */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #185a9d;outline-offset:3px;box-shadow:0 0 0 2px #fff}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
 </style>
 
 <script src="./config.js"></script>
@@ -259,7 +268,7 @@ body.maintenance .maintenance-view{display:block!important}
  <button type="button" class="button button-main" onclick="location.reload()">Verifică din nou</button>
 </section>
 <div id="sync-alert" class="sync-alert" hidden role="status"></div>
-<main id="continut"><div data-preview-page="acasa"><section class="hero wrap">
+<main id="continut" tabindex="-1"><div data-preview-page="acasa"><section class="hero wrap">
   <div class="hero-copy">
     <p class="kicker">Brusturoasa · Bacău</p>
     <h1>O carte bună e mai aproape.</h1>
@@ -788,7 +797,7 @@ function liveCard(live) {
   if (official) controls.append(link(official, 'Deschide pe YouTube ↗'));
   const stop = node('button', 'button button-border', 'Oprește playerul');
   stop.type = 'button';
-  tools.append(screenButton(player), stop);
+  tools.append(videoOrientationButton(player), screenButton(player), stop);
   player.hidden = tools.hidden = true;
   load.addEventListener('click', async () => {
     load.disabled = true;
@@ -864,6 +873,18 @@ function recordingCard(video) {
   return card;
 }
 
+// Ajustarea raportului de afisare nu modifica sursa filmarii.
+function videoOrientationButton(player) {
+  const button=node('button','button button-border','Format vertical');
+  button.type='button';
+  const sync=()=>{const portrait=player.classList.contains('is-portrait');button.textContent=portrait?'Format orizontal':'Format vertical';button.setAttribute('aria-pressed',String(portrait));};
+  button.addEventListener('click',()=>{player.classList.toggle('is-portrait');sync();});
+  sync();return button;
+}
+function facebookFrameUrl(url,player) {
+  const width=Math.max(1,Math.floor(player.getBoundingClientRect().width));
+  return 'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(url)+'&show_text=false&width='+width;
+}
 function externalVideoCard(item) {
  const card=node('article','article media-card');
  const kind=item.kind==='youtube'?'YouTube':item.kind==='facebook'?'Facebook':item.kind==='external'?'Sursă externă':'Filmare a bibliotecii';
@@ -883,8 +904,18 @@ function externalVideoCard(item) {
  const outbound=link(url,kind==='facebook'?'Deschide pe Facebook ↗':kind==='youtube'?'Deschide pe YouTube ↗':'Deschide filmarea ↗');
  controls.append(play,outbound);
  const player=node('div','media-player');player.hidden=true;
+ const portrait=/\/(?:shorts|reels?|stories)\//i.test(new URL(url).pathname);
+ player.classList.toggle('is-portrait',portrait);
+ const tools=node('div','video-actions');tools.hidden=true;
+ const orientation=videoOrientationButton(player);
  const stop=node('button','button button-border','Oprește redarea');stop.type='button';stop.hidden=true;
- stop.addEventListener('click',()=>{player.replaceChildren();player.hidden=true;stop.hidden=true;play.hidden=false;});
+ stop.addEventListener('click',()=>{player.replaceChildren();player.hidden=true;tools.hidden=true;stop.hidden=true;play.hidden=false;play.focus();});
+ tools.append(orientation,screenButton(player),stop);
+ let resizeTimer;
+ if(item.kind==='facebook'&&typeof ResizeObserver==='function'){
+   const observer=new ResizeObserver(()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{const frame=player.querySelector('iframe');if(player.hidden||!frame||document.fullscreenElement)return;const next=facebookFrameUrl(url,player);if(frame.src!==next)frame.src=next;},250);});
+   observer.observe(player);
+ }
  play.addEventListener('click',()=>{
    if(item.kind==='youtube'){
      let id=''; try {const u=new URL(url),host=u.hostname.replace(/^www\./,'');
@@ -895,15 +926,16 @@ function externalVideoCard(item) {
      const iframe=node('iframe');iframe.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1';iframe.title='Videoclip YouTube: '+item.title;
      iframe.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';player.replaceChildren(iframe);
    }else if(item.kind==='facebook'){
-     const iframe=node('iframe');iframe.src='https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(url)+'&show_text=false&width=720';iframe.title='Videoclip Facebook: '+item.title;
+     player.hidden=false;
+     const iframe=node('iframe');iframe.src=facebookFrameUrl(url,player);iframe.title='Videoclip Facebook: '+item.title;
      iframe.allow='encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';player.replaceChildren(iframe);
    }else if(item.kind==='file'){
      if(!/^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/library-videos\/[a-zA-Z0-9-]+\.(mp4|webm)$/.test(url))return;
      const video=node('video');video.controls=true;video.preload='metadata';video.playsInline=true;video.src=url;video.setAttribute('aria-label',item.title);player.replaceChildren(video);video.play().catch(()=>{});
    }else return;
-   player.hidden=false;play.hidden=true;stop.hidden=false;
+   player.hidden=false;play.hidden=true;stop.hidden=false;tools.hidden=false;stop.focus();
  });
- card.append(node('p','muted','Redarea poate transmite date către platforma video. Pentru Facebook este posibil să fie necesară deschiderea directă.'),controls,player,stop);
+ card.append(node('p','muted','Redarea poate transmite date către platforma video. Pentru Facebook este posibil să fie necesară deschiderea directă.'),controls,player,tools);
  return card;
 }
 
@@ -915,7 +947,7 @@ function photoCard(photo) {
   image.src = safeLink(photo.url) || source;
   image.loading = 'lazy';
   image.decoding = 'async';
-  image.alt = photo.description;
+  image.alt = photo.description || photo.title || "Fotografie din galeria bibliotecii";
   const full = link(safeLink(photo.url) || source, '', 'photo-link');
   full.setAttribute('aria-label', 'Deschide fotografia «' + photo.title + '»');
   full.append(image);
