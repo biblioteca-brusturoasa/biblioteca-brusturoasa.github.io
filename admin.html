@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ro">
-<head>
+<head><script>/* Adresă curată: elimină numai parametrii de campanie. */
+(()=>{try{const u=new URL(location.href);let changed=false;for(const k of [...u.searchParams.keys()])if(/^utm_/i.test(k)){u.searchParams.delete(k);changed=true;}if(changed)history.replaceState(history.state,'',u.pathname+u.search+u.hash);}catch{}})();</script>
 <meta charset="utf-8">
 <script>
 // Curăță parametrii de urmărire din adresă, fără a pierde secțiunea deschisă.
@@ -112,7 +113,7 @@ dialog{border:1px solid var(--line);border-radius:11px;padding:0;width:min(720px
 <button type="button" class="navbtn" data-tab="gdpr">Protecția datelor – GDPR</button><p class="label">NeuroForm</p><button type="button" class="navbtn" data-tab="neuroform">Asistent și dezvoltare</button><p class="label">Publicare</p><button type="button" class="navbtn" data-tab="publish">Salvare și publicare</button>
 </aside>
 <main><div class="intro"><h1>Administrarea bibliotecii</h1><p class="small"><strong>Inițiatoare și responsabilă de administrare și lansare:</strong> bibliotecar Dobrițoiu Sevastiana.</p><p>Adaugă cărți, redactează anunțuri și pregătește informațiile pentru publicare. Modificările se păstrează într-un draft până când alegi „Publică online”.</p></div>
-<section class="panel maintenance-panel" id="maintenance-panel">
+<section class="panel" aria-labelledby="media-quick-title"><h2 id="media-quick-title">Centru multimedia</h2><p class="hint">Alege ce dorești să publici. Materialele din calculator rămân pe calculator; se încarcă o copie.</p><div class="actions" id="media-quick"><button type="button" class="btn primary" data-media-quick="photo">Adaugă fotografii</button><button type="button" class="btn" data-media-quick="photo-url">Fotografii de pe internet</button><button type="button" class="btn primary" data-media-quick="file">Adaugă filmare MP4</button><button type="button" class="btn" data-media-quick="large">Filmare mare (YouTube)</button><button type="button" class="btn" data-media-quick="youtube">Link YouTube</button><button type="button" class="btn" data-media-quick="facebook">Link Facebook</button><button type="button" class="btn" data-media-quick="live">Transmisiune LIVE</button></div></section><section class="panel maintenance-panel" id="maintenance-panel">
  <div class="panel-heading"><div><h2>Site cititori: ON / OFF</h2><p class="hint">Închide temporar afișarea publică pentru lucrări de mentenanță, fără să blochezi administrarea.</p></div><span class="maintenance-status" id="maintenance-status">Stare necunoscută</span></div>
  <label class="maintenance-switch" for="maintenance-toggle"><input id="maintenance-toggle" type="checkbox" role="switch" disabled><span id="maintenance-toggle-label">ON – Site vizibil pentru cititori</span></label>
  <label><span>Mesaj pentru vizitatori în timpul mentenanței</span><textarea id="maintenance-message-edit" rows="2" maxlength="500" placeholder="Site-ul este temporar indisponibil pentru actualizări.">Site-ul este temporar indisponibil pentru actualizări. Vă mulțumim pentru înțelegere.</textarea></label>
@@ -137,10 +138,10 @@ Doar persoanele cu drepturi în depozit pot publica schimbările. Nu există o c
      <select id="video-kind"><option value="file">Filmarea mea din calculator (MP4/WebM)</option><option value="youtube">Link YouTube</option><option value="facebook">Link Facebook</option><option value="external">Alt videoclip public (HTTPS)</option></select>
    </label>
    <label id="video-link-wrap" hidden><span>Link către videoclip</span><input type="url" id="video-url" placeholder="https://www.youtube.com/watch?v=..."></label>
-   <label id="video-file-wrap"><span>Alege filmarea de pe calculator (maxim 25 MB)</span>
-     <input id="video-file" type="file" accept="video/mp4,video/webm,.mp4,.webm" />
+   <label id="video-file-wrap"><span>Alege filmarea de pe calculator (maxim 25 MiB)</span>
+     <input id="video-file" type="file" accept="video/mp4,video/webm,.mp4,.webm" /><span class="hint">Fișierul încărcat poate fi accesibil prin adresa publică chiar înainte de publicarea în listă. Nu încărca materiale confidențiale.</span>
    </label>
-   <div class="actions"><span class="small">Completează automat o probă:</span><button type="button" class="btn" id="video-demo-youtube">Probă YouTube</button><button type="button" class="btn" id="video-demo-facebook">Probă Facebook</button></div>
+   <div class="notice" id="large-video-guide" hidden><strong>Filmări mari din calculator</strong><p>1. Deschide YouTube Studio și încarcă filmarea cu un cont autorizat. 2. Copiază linkul filmării după procesare. 3. Introdu titlul și linkul aici, apoi adaugă și publică. Nu încărcăm fișierul mare în baza bibliotecii. Respectă drepturile de publicare; o filmare nelistată nu este privată.</p><a class="btn" href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer">Deschide YouTube Studio</a></div>
    <p class="hint">Publică numai filmări pentru care ai dreptul de utilizare și acordul necesar al persoanelor filmate. Nu descărca și reîncărca filmele altor persoane: utilizează linkul original.</p>
    <div class="actions"><button class="btn primary" id="video-add" type="submit">+ Adaugă filmarea</button><span id="video-feedback" class="small" role="status"></span></div>
  </form>
@@ -177,8 +178,8 @@ Doar persoanele cu drepturi în depozit pot publica schimbările. Nu există o c
 <section class="panel" id="book-extra"><h3>Recomandare pentru catalog</h3><p class="small">Poți importa multe titluri simultan dintr-un CSV, folosind secțiunea „Salvare și publicare”. Pentru exemplare, notează câte cărți există, dar disponibilitatea împrumutului trebuie verificată în continuare la bibliotecă.</p><button class="btn" type="button" id="go-import">Mergi la import CSV</button></section>
 <div class="status" id="draft-status" role="status"></div>
 </main></div>
-<dialog id="edit-dialog" aria-labelledby="dialog-title"><form id="edit-form" class="modal"><div class="dialog-header"><h2 id="dialog-title">Adaugă</h2><button class="btn" type="button" id="close-dialog" aria-label="Închide">×</button></div><div id="dynamic-fields" class="fieldgrid"></div><div id="gallery-tools" hidden><label><span>Sursa fotografiei</span><select id="gallery-source"><option value="file">Din calculator (JPG, PNG, WebP)</option><option value="url">Imagine de pe internet (HTTPS)</option></select></label><label id="gallery-file-wrap"><span>Alege fotografia din calculator (maxim 6 MB)</span><input id="gallery-file" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><img id="gallery-preview" class="poster-preview" alt="Previzualizare fotografie" hidden><p id="gallery-feedback" role="status"></p><p class="hint">Publică doar materiale autorizate. Fișierele încărcate în spațiul public pot fi accesibile înainte de publicarea în galerie.</p></div><div class="poster-tools" id="poster-tools" hidden>
- <label><span>Încarcă un afiș al evenimentului (JPG, PNG sau WebP, până la 6 MB)</span><input id="poster-input" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<dialog id="edit-dialog" aria-labelledby="dialog-title"><form id="edit-form" class="modal"><div class="dialog-header"><h2 id="dialog-title">Adaugă</h2><button class="btn" type="button" id="close-dialog" aria-label="Închide">×</button></div><div id="dynamic-fields" class="fieldgrid"></div><div id="gallery-tools" hidden><label><span>Sursa fotografiei</span><select id="gallery-source"><option value="file">Din calculator (JPG, PNG, WebP)</option><option value="url">Imagine de pe internet (HTTPS)</option></select></label><label id="gallery-file-wrap"><span>Alege fotografia din calculator (maxim 5 MiB)</span><input id="gallery-file" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><img id="gallery-preview" class="poster-preview" alt="Previzualizare fotografie" hidden><p id="gallery-feedback" role="status"></p><p class="hint">Publică doar materiale autorizate. Fișierele încărcate în spațiul public pot fi accesibile înainte de publicarea în galerie.</p></div><div class="poster-tools" id="poster-tools" hidden>
+ <label><span>Încarcă un afiș al evenimentului (JPG, PNG sau WebP, până la 5 MiB)</span><input id="poster-input" type="file" accept="image/jpeg,image/png,image/webp"></label>
  <img id="poster-preview" class="poster-preview" alt="Previzualizarea afișului" hidden>
  <label><span>Descrierea afișului pentru accesibilitate</span><input id="poster-alt" type="text" maxlength="180" placeholder="De exemplu: afișul atelierului de lectură"></label>
  <label class="check"><input type="checkbox" id="poster-remove"><span>Elimină afișul de la acest eveniment</span></label>
@@ -313,7 +314,7 @@ $('import-csv').addEventListener('change',async e=>{const f=e.target.files?.[0];
 function convertPoster(file){
  return new Promise((resolve,reject)=>{
   if(!['image/png','image/jpeg','image/webp'].includes(file.type)) return reject(Error('Folosiți JPG, PNG sau WebP.'));
-  if(file.size>6*1024*1024) return reject(Error('Fișierul depășește 6 MB.'));
+  if(file.size>5*1024*1024) return reject(Error('Fișierul depășește 5 MiB.'));
   const objectUrl=URL.createObjectURL(file), img=new Image();
   img.onload=()=>{try{
    const factor=Math.min(1,1400/img.naturalWidth,1900/img.naturalHeight);
@@ -528,13 +529,19 @@ function normalizeFacebook(url) {
 }
 function updateVideoFields() {
  const kind=$('video-kind').value;
+ $('large-video-guide').hidden=kind!=='youtube';
  $('video-link-wrap').hidden=kind==='file'; $('video-file-wrap').hidden=kind!=='file';
  $('video-url').required=kind!=='file'; $('video-url').disabled=kind==='file'; $('video-file').required=kind==='file'; $('video-file').disabled=kind!=='file';
  $('video-url').placeholder=kind==='facebook'?'https://www.facebook.com/reel/...':kind==='external'?'https://...':'https://www.youtube.com/watch?v=...';
 }
 $('video-kind').addEventListener('change',updateVideoFields);updateVideoFields();
-$('video-demo-youtube').onclick=()=>{$('video-kind').value='youtube';updateVideoFields();$('video-title').value='Videoclip de test – YouTube';$('video-description').value='Exemplu de înregistrare de verificat înainte de publicarea oficială.';$('video-url').value='https://www.youtube.com/watch?v=s0eDHJrEPc8';$('video-feedback').textContent='Apasă „Adaugă filmarea”, apoi „Publică online acum”.';};
-$('video-demo-facebook').onclick=()=>{$('video-kind').value='facebook';updateVideoFields();$('video-title').value='Videoclip de test – Facebook';$('video-description').value='Exemplu de înregistrare de verificat înainte de publicarea oficială.';$('video-url').value='https://www.facebook.com/reel/28507052058981812';$('video-feedback').textContent='Apasă „Adaugă filmarea”, apoi „Publică online acum”.';};
+$('media-quick').addEventListener('click', e=>{
+ const button=e.target.closest('button[data-media-quick]'); if(!button || !isEditorAuthenticated)return;
+ const kind=button.dataset.mediaQuick;
+ if(kind==='photo'||kind==='photo-url'){active='gallery';render();openRecord(-1);$('gallery-source').value=kind==='photo'?'file':'url';updateGalleryFields();return;}
+ if(kind==='live'){active='live';render();$('live-title').focus();return;}
+ active='media';render();$('video-kind').value=kind==='large'?'youtube':kind;updateVideoFields();$('video-title').focus();
+});
 
 function renderVideoList() {
  const root=$('video-list');root.replaceChildren();
@@ -562,7 +569,7 @@ $('video-form').addEventListener('submit',async e=>{
   if(kind==='youtube'){
     const id=parseYouTubeId($('video-url').value.trim());
     if(!id)throw Error('Introdu un link YouTube valid, cu identificator de 11 caractere.');
-    url='https://www.youtube.com/watch?v='+id;
+    url=/\/shorts\//i.test(new URL($('video-url').value.trim()).pathname)?'https://www.youtube.com/shorts/'+id:'https://www.youtube.com/watch?v='+id;
   } else if(kind==='facebook'){
     url=normalizeFacebook($('video-url').value.trim());
     if(!url)throw Error('Introdu un link public Facebook sau fb.watch valid (https://).');
@@ -571,7 +578,7 @@ $('video-form').addEventListener('submit',async e=>{
   } else if(kind==='file'){
     const file=$('video-file').files?.[0];if(!file)throw Error('Apasă „Alege filmarea”.');
     if(!['video/mp4','video/webm'].includes(file.type))throw Error('Sunt permise numai MP4/WebM.');
-    if(file.size>25*1024*1024)throw Error('Fișier prea mare: maxim 25 MB. Pentru filmări lungi folosește YouTube.');
+    if(file.size>25*1024*1024)throw Error('Fișier prea mare: maxim 25 MiB. Pentru filmări lungi folosește YouTube.');
     $('video-feedback').textContent='Se încarcă filmarea…';
     const uploaded=await cloud.uploadVideo(file);url=uploaded.url;storage_path=uploaded.path;
   }
