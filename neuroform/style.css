@@ -4,4 +4,11 @@
 
 #guardianPanel{margin-top:24px;border-top:1px solid #ccd7cc;padding-top:18px}#guardianPanel table{width:100%;border-collapse:collapse}#guardianPanel td,#guardianPanel th{padding:8px;text-align:left;border-bottom:1px solid #ddd}#guardianPanel svg{width:100%;height:auto;max-height:320px}#guardianPanel .bad{color:#a02020}#guardianPanel .good{color:#17653c}
 
+
+/* Accesibilitate: indicator de focalizare cu contur dublu, vizibil pe fundaluri deschise și închise. */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #185a9d;outline-offset:3px;box-shadow:0 0 0 2px #fff}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
+
+.nf-skip{position:absolute;left:1rem;top:0;transform:translateY(-150%);z-index:100;background:white;color:#143c34;padding:.8rem}.nf-skip:focus{transform:none}
+#query{min-width:0} .line>*{max-width:100%}
 #search a{display:inline-block;margin:.35rem .7rem .35rem 0} #studio article:first-of-type{background:#f5f8f5;padding:1rem;border-radius:8px}
