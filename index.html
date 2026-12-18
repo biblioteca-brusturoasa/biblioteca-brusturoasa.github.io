@@ -1,1 +1,1063 @@
-<!doctype html><html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>NeuroForm | BRUSTUROASA OFF-ICIAL</title><link rel="stylesheet" href="style.css"></head><body><a class="nf-skip" href="#nf-main">Sari la conținut</a><header><div><small>BRUSTUROASA OFF-ICIAL · PLATFORMĂ DE DIVERSE</small><h1>NeuroForm</h1><p>Inteligență documentară și resurse culturale</p></div><a href="../index.html">Înapoi la platformă</a></header><main id="nf-main" tabindex="-1"><p id="status" role="status">Se verifică disponibilitatea resurselor…</p><div id="portal" hidden><nav><a href="#search">Asistent / Lex</a><a href="#events">Evenimente</a><a href="#pages">Domenii și rubrici</a><a href="#horizon">Parteneriate și resurse</a></nav><section id="search"><h2>Asistent documentar</h2><p>Căutare lexicală ponderată în datele publicate ale platformei și fișele legislative documentate. Nu este un model generativ. Verificați actualitatea legislației pe site-urile oficiale.</p><form id="queryForm"><label for="query">Întrebare sau cuvinte-cheie</label><div class="line"><input id="query" required maxlength="300" aria-describedby="nf-privacy"><button>Caută</button><button type="button" id="mic">Dictare</button><button type="button" id="speak">Citește rezultatul</button></div></form><p id="nf-privacy">Nu introduceți date personale. Deschiderea unei căutări externe transmite termenii căutării furnizorului ales. Dictarea poate utiliza serviciul vocal al browserului.</p><p id="voice-status" role="status"></p><div id="results" aria-live="polite"></div></section><section id="events"><h2>Evenimente · Chronos</h2><div id="event-list"></div></section><section id="pages"><h2>Domenii și rubrici · Genesis</h2><nav id="page-buttons" aria-label="Rubrici disponibile"></nav><div id="page-list"></div></section><section id="horizon"><h2>Horizon · Surse instituționale</h2><p>Director de surse, nu apeluri active confirmate automat.</p><div id="sources"></div></section></div></main><footer>NeuroForm · Portal public pilot · Fără abonamente obligatorii</footer><script src="../config.js"></script><script src="../cloud.js"></script><script src="advanced.js"></script><script src="core.js"></script><script src="intelligence.js"></script><script src="catalog-adapter.js"></script><script src="public.js"></script></body></html>
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<script>
+// Curăță parametrii de urmărire din adresă, fără a pierde secțiunea deschisă.
+(function () {
+  try {
+    const url = new URL(window.location.href);
+    let changed = false;
+    for (const key of Array.from(url.searchParams.keys())) {
+      if (/^utm_/i.test(key)) { url.searchParams.delete(key); changed = true; }
+    }
+    if (changed) window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+  } catch (_) { /* Site-ul rămâne utilizabil. */ }
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ee">
+<meta name="description" content="Platformă informațională independentă: dialog, resurse, știri și evenimente din Brusturoasa.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BRUSTUROASA OFF-ICIAL">
+<meta property="og:title" content="BRUSTUROASA OFF-ICIAL – Platformă de diverse">
+<meta property="og:description" content="Platformă informațională independentă: dialog, resurse, știri și evenimente din Brusturoasa.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="BRUSTUROASA OFF-ICIAL – Platformă de diverse">
+<meta name="twitter:description" content="Platformă informațională independentă: dialog, resurse, știri și evenimente din Brusturoasa.">
+<meta name="robots" content="index, follow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>BRUSTUROASA OFF-ICIAL – Platformă de diverse</title>
+<style>
+:root{
+  --paper:#f7f5ee;--white:#fffdf8;--ink:#202e26;--green:#1b3b31;--muted:#4b5a50;
+  --line:#d9ded2;--accent:#a44330;--accent-dark:#873321;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:4px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2b7364;outline-offset:3px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.09;letter-spacing:-.025em}
+h1{font-size:clamp(40px,6vw,79px);color:var(--green)}
+h2{font-size:clamp(28px,3.3vw,45px);color:var(--green)}
+h3{font-size:25px;color:var(--green)}
+.wrap{width:min(1280px,calc(100% - 112px));margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-100px;z-index:9;background:white;padding:11px}
+.skip:focus{top:10px}
+.preview-note,.identity-note{margin:0;text-align:center;background:#e8ebdf;color:#2d4438;padding:7px 16px;font-size:13px;font-weight:650}
+.header{border-bottom:1px solid var(--line)}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:89px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--green);flex:none}
+.brand strong{font:600 clamp(20px,2.2vw,29px)/1.1 var(--serif);display:block}
+.brand-type,.kicker{font-weight:750;font-size:11px;letter-spacing:.12em;line-height:1.5;text-transform:uppercase;display:block}
+.brand-type{margin-bottom:4px}
+#brand-logo img{display:block;width:48px;height:48px;object-fit:contain}
+.nav{display:flex;align-items:center;flex-wrap:wrap;width:100%;gap:8px 20px}
+.nav a{font-size:14px;font-weight:650;line-height:1.25;padding:10px 0;white-space:nowrap;text-decoration:none}
+.nav a:hover,.nav a[aria-current]{color:var(--accent);text-decoration:underline}
+.nav .nav-visit{border:1px solid #70867a;border-radius:6px;padding:10px 13px}
+.menu-button{border:1px solid var(--line);background:var(--white);border-radius:5px;color:var(--green);padding:8px 10px}
+.hero{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(36px,5.5vw,80px);align-items:center;margin-top:42px}
+.hero-copy{padding-block:22px}
+.kicker{color:var(--accent);margin-bottom:16px}
+.hero h1{max-width:550px}
+.hero-intro{max-width:460px;color:var(--muted);font-size:18px;margin:18px 0 24px;line-height:1.55}
+.button{font-size:14px;font-weight:720;min-height:41px;line-height:1.25;border-radius:5px;padding:10px 13px}
+.button-main{background:var(--accent);border:1px solid var(--accent);color:white;white-space:nowrap}
+.button-main:hover{background:var(--accent-dark)}
+.button-border{background:var(--white);border:1px solid #7d9285;color:var(--green)}
+.button-border:hover{background:#e7eee5}
+.text-link{color:var(--green);font-weight:720;display:inline-flex;align-items:baseline;gap:8px}
+.text-link:hover{color:var(--accent)}
+.hero-picture{border-radius:10px;overflow:hidden;position:relative;min-width:0;background:#8c6b47}
+.hero-picture img{display:block;width:100%;height:auto;aspect-ratio:1.78;object-fit:cover;object-position:center}
+.hero-picture figcaption{position:absolute;right:13px;bottom:12px;padding:3px 8px;background:#fffaf0;color:#303a2f;border-radius:3px;font-size:11px}
+.services{margin-top:53px}
+.services h2,.home-news h2{font-size:clamp(29px,3.2vw,44px)}
+.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.service{display:flex;justify-content:space-between;gap:10px;min-height:120px;padding:21px;border-radius:7px;text-decoration:none;border:1px solid #d5decf}
+.service.visit{background:#e4ede2}
+.service.reading{background:#efe8db;border-color:#e3d9c8}
+.service.media{background:#ecece4;border-color:#dedfd3}
+.service:hover{border-color:#657c70}
+.service h3{font-size:26px}
+.service p{font-size:14px;color:var(--muted);margin-top:6px}
+.service>span{color:var(--green);font-size:20px;line-height:1.1}
+.home-news{margin-top:54px;margin-bottom:63px}
+.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px}
+.section-heading>a{flex:none}
+.footer{background:var(--green);color:#f8f5e9;margin-top:22px}
+.footer-main{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:28px;padding:32px 0 38px}
+.footer-place{color:#e1e9df;margin-top:8px}
+.project-credit{margin-top:16px;display:grid;gap:2px;font-size:14px;color:#e1e9df}
+.project-credit strong{font-size:16px;color:#fffdf8}
+.footer-name{font:500 29px/1.1 var(--serif)}
+.footer nav{display:grid;align-content:start;gap:8px}
+.footer a{font-size:14px}
+.page{padding:23px 0 55px;min-height:490px}
+.breadcrumbs{display:flex;align-items:baseline;gap:8px;font-size:14px;color:var(--muted);margin:0 0 25px}
+.page-heading{margin-bottom:29px}
+.page-heading h1{font-size:clamp(41px,6vw,67px)}
+.page-heading>p{font-size:18px;max-width:760px;color:var(--muted);margin-top:9px}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;gap:18px}
+.panel,.article{border:1px solid var(--line);background:var(--white);border-radius:8px;padding:22px;overflow-wrap:anywhere}
+.panel h2{font-size:32px;margin-bottom:15px}
+.contact-panel{background:#e4ede2}
+.contact-panel p{margin-bottom:13px}
+.contacts:not(:empty){margin-bottom:18px}
+.contacts a{color:var(--green)}
+.article-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.news-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.news-layout h2{font-size:33px;margin:0 0 13px}
+.article-list{display:grid;gap:13px}
+.article h3{font-size:26px;margin-bottom:8px}
+.article p,.policy-text{white-space:pre-line;overflow-wrap:anywhere}
+.article-description{margin-bottom:8px}
+.article-kind,.article-date{font-size:12px;font-weight:730;color:#435e50;margin-bottom:7px}
+.article .text-link{margin-top:7px}
+.muted,.empty{color:var(--muted)}
+.empty{grid-column:1/-1;padding:13px 0}
+.schedule{margin:0;display:grid}
+.schedule div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.schedule dd{margin:0;text-align:right}
+.info-list h3{font-size:20px;margin:16px 0 4px}
+.media-player{background:#101c17;border-radius:5px;overflow:hidden;aspect-ratio:16/9;width:100%;max-width:100%;min-width:0;margin:12px auto;position:relative}
+.media-player.is-portrait{aspect-ratio:9/16;width:min(100%,360px)}
+.media-player video{object-fit:contain;background:#101c17}
+#video-grid,#live-grid{grid-template-columns:minmax(0,1fr);justify-items:center;gap:18px}
+#video-grid>.media-card,#live-grid>.media-card{width:100%;min-width:0;max-width:860px;box-sizing:border-box}
+#video-grid>.empty,#live-grid>.empty{width:100%}
+.media-player video,.media-player iframe{border:0;display:block;width:100%;height:100%}
+.media-player:fullscreen,.media-player.is-portrait:fullscreen{border-radius:0;margin:0;width:100%;max-width:none;height:100%;aspect-ratio:auto;background:#000}
+.video-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0}
+.media-card{max-width:860px}
+.policy-main{max-width:880px}
+.policy-main h2{margin:18px 0 5px;font-size:26px}
+@media(max-width:1080px){.wrap{width:calc(100% - 64px)}.header-inner{gap:12px}.nav{gap:13px}.nav a{font-size:13px}.hero{gap:34px}}
+@media(max-width:830px){
+  .wrap{width:calc(100% - 38px)}.header-inner{flex-wrap:wrap;min-height:70px;padding:10px 0}
+  .header .nav{width:100%;flex-wrap:wrap;gap:5px 18px;padding-bottom:6px}
+  .header .nav:not(.open).enhanced{display:none}
+  .hero{grid-template-columns:1fr;gap:18px;margin-top:22px}
+  .hero-copy{padding:6px 0}.hero-picture img{aspect-ratio:1.78}
+  .hero-intro{font-size:17px;margin:11px 0 16px}
+  .services,.home-news{margin-top:35px}
+}
+@media(max-width:640px){
+  .service-grid,.article-grid,.news-layout,.split{grid-template-columns:1fr}
+  .service{min-height:auto;padding:15px}
+  .section-heading{align-items:start}
+  .footer-main{grid-template-columns:1fr 1fr;gap:16px}
+  .footer-main>div{grid-column:1/-1}
+  .article,.panel{padding:17px}
+}
+@media(max-width:370px){.section-heading{display:grid}.footer-main{grid-template-columns:1fr}}
+.resource-note{background:#e4ede2;max-width:850px}
+.chosen-resources{margin-top:32px}
+.chosen-resources>p{margin:8px 0 16px;color:var(--muted)}
+.article-links{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 22px;margin-top:10px;font-size:15px}
+.history-list{list-style:none;padding:0;margin:0;display:grid;gap:16px;max-width:1000px}
+.history-item{border-left:4px solid #8d9f83}
+.history-item .period{display:block;margin-bottom:7px;font-size:13px;font-weight:700;color:#405e4e}
+.history-item h2{margin-bottom:10px}
+.dictionary-list{display:grid;gap:11px;max-width:940px}
+.dictionary-group>summary{font:600 24px/1.3 var(--serif);color:var(--green)}
+.dictionary-group summary{cursor:pointer}
+.dictionary-group summary:focus-visible{outline:3px solid #2b7364;outline-offset:4px}
+.dictionary-group>details{border-top:1px solid var(--line);margin-top:12px;padding:10px 0 0}
+.dictionary-group>details>summary{font-weight:700;color:var(--green)}
+.dictionary-group>details>p{margin:9px 0 6px}
+@media (min-width:831px) and (max-width:1120px){
+  .header-inner{flex-wrap:wrap;min-height:70px;padding:10px 0}
+  .header .nav{width:100%;flex-wrap:wrap;gap:5px 18px;padding-bottom:6px}
+  .header .nav:not(.open).enhanced{display:none}
+}
+.agenda-strip{background:#1b3b31;color:#fffdf8;border-bottom:1px solid #143129}
+.agenda-line{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;min-height:62px;padding-block:8px}
+.agenda-name{font-weight:750;font-size:.79rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#f3d49c;white-space:nowrap}
+.agenda-message{min-width:0;padding-inline:18px;border-inline-start:1px solid #648275}
+.agenda-message a{font-weight:630;color:inherit;display:block;overflow-wrap:anywhere}
+.agenda-message span{font-size:.81rem;color:#d9e6dc;display:block}
+.agenda-controls{display:flex;gap:4px;align-items:center}
+.agenda-controls button{background:transparent;color:white;border:1px solid #718d7f;border-radius:4px;padding:3px 8px;min-width:33px;min-height:33px;font-size:.85rem}
+.agenda-controls button:hover{background:#315a48}
+.agenda-controls button:focus-visible,.agenda-line a:focus-visible{outline-color:#ffd594}
+.agenda-history,.agenda-sources,.gallery-section{margin-top:28px}
+.agenda-history summary,.visitor-option summary{cursor:pointer;font-weight:700}
+.agenda-history .article-list,.agenda-sources .article-grid,.gallery-section .article-grid{margin-top:12px}
+.photo-card{display:grid;gap:8px;align-content:start}
+.photo-card img{width:100%;aspect-ratio:4/3;display:block;object-fit:cover;border-radius:4px;background:#eaece4}
+.photo-card p{color:var(--muted)}
+.gallery-section>button{margin-top:12px}
+.visitor-option{grid-column:1/-1;border-top:1px solid currentColor;padding-top:12px;font-size:.9rem}
+.visitor-option p{margin:7px 0}
+.visitor-option .button{font-size:.85rem;padding-block:5px;color:inherit}
+@media(max-width:670px){
+  .agenda-line{grid-template-columns:1fr auto;gap:5px 11px}
+  .agenda-name{grid-column:1/-1}
+  .agenda-message{padding:0;border:0;line-height:1.35}
+}
+
+
+/* Afișe pentru evenimente și interfața de mentenanță */
+.event-poster{display:block;max-width:100%;max-height:460px;width:auto;height:auto;object-fit:contain;border:1px solid var(--line);border-radius:7px;background:#faf9f4;margin:12px 0}
+.home-news .event-poster{max-height:175px}
+.maintenance-view{max-width:760px;margin:7vh auto 13vh;padding:32px 26px;text-align:center;background:var(--white);border:1px solid var(--line);border-radius:12px}
+.maintenance-view .maintenance-symbol{font-size:34px;line-height:1.3;margin-bottom:15px}
+.maintenance-view h1{font-size:clamp(34px,5vw,53px);margin-bottom:16px}
+.maintenance-view p{color:var(--muted);margin:12px auto;max-width:610px;white-space:pre-line}
+html.sync-loading main,html.sync-loading .agenda-strip{visibility:hidden}
+body.maintenance main,body.maintenance .agenda-strip{display:none!important}
+body.maintenance .maintenance-view{display:block!important}
+.sync-alert{padding:10px 14px;background:#fff0dc;color:#634521;text-align:center}
+
+/* Accesibilitate: indicator de focalizare cu contur dublu, vizibil pe fundaluri deschise și închise. */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #185a9d;outline-offset:3px;box-shadow:0 0 0 2px #fff}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
+</style>
+
+<script src="./config.js"></script>
+<script src="./cloud.js"></script>
+<script>document.documentElement.classList.add("sync-loading");</script>
+<style>#media-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:4px 2px 14px}#media-gallery .photo-card{flex:0 0 clamp(230px,32vw,340px);scroll-snap-align:start}#gallery-controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}#gallery-controls[hidden]{display:none!important}</style></head>
+<body>
+<a class="skip" href="#continut">Sari la conținut</a>
+<p class="identity-note">Proiect independent · Nu reprezintă o autoritate publică.</p>
+<p class="preview-note">Platformă în curs de actualizare</p>
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#acasa" aria-label="BRUSTUROASA OFF-ICIAL, acasă">
+      <span><span class="brand-type">Platformă de diverse</span><strong>BRUSTUROASA OFF-ICIAL</strong></span>
+    </a>
+    <button type="button" class="menu-button" id="menu-button" aria-controls="menu" aria-expanded="false" hidden>Meniu <span aria-hidden="true">☰</span></button>
+    <nav class="nav" id="menu" aria-label="Meniu principal"><a href="#acasa" aria-current="page">Acasă</a><a href="#dialog">Dialog</a><a href="#noutati" >Noutăți și evenimente</a><a href="#resurse" >Resurse digitale</a><a href="#istorie" >Istorie</a><a href="#dictionare" >Dicționare</a><a href="#video" >Galerie și live</a><a href="#program" class="nav-visit">Program și contact</a><a href="#confidentialitate">Protecția datelor – GDPR</a><a href="./neuroform/">NeuroForm</a><a href="./neuroform/#filme">🎬 Filme românești</a></nav>
+  </div>
+</header>
+<aside class="agenda-strip" id="agenda-strip" aria-label="Agenda culturală" hidden>
+  <div class="wrap agenda-line">
+    <a class="agenda-name" href="#noutati">Agenda culturală</a>
+    <div class="agenda-message"><a href="#noutati" id="agenda-headline"></a><span id="agenda-meta"></span></div>
+    <div class="agenda-controls">
+      <button type="button" id="agenda-prev" aria-label="Evenimentul anterior">‹</button>
+      <button type="button" id="agenda-pause" aria-label="Pune rotația pe pauză">Pauză</button>
+      <button type="button" id="agenda-next" aria-label="Evenimentul următor">›</button>
+    </div>
+  </div>
+</aside>
+<section id="maintenance-view" class="maintenance-view wrap" hidden role="status" aria-live="polite">
+ <div class="maintenance-symbol" aria-hidden="true">⚙</div>
+ <p class="kicker">BRUSTUROASA OFF-ICIAL</p>
+ <h1>Site în mentenanță</h1>
+ <p id="maintenance-message">Site-ul este temporar indisponibil pentru actualizări. Vă mulțumim pentru înțelegere.</p>
+ <button type="button" class="button button-main" onclick="location.reload()">Verifică din nou</button>
+</section>
+<div id="sync-alert" class="sync-alert" hidden role="status"></div>
+<main id="continut" tabindex="-1"><div data-preview-page="acasa"><section class="hero wrap">
+  <div class="hero-copy">
+    <p class="kicker">Brusturoasa · Bacău</p>
+    <h1>Platformă de diverse</h1>
+    <p class="hero-intro">Citește noutăți, descoperă resurse și participă la dialog.</p>
+  </div>
+  <section class="panel dialog-hero"><h2>Dialog</h2><p>Vezi subiectele publicate și redactează o opinie sau o propunere.</p><p style="margin-top:16px"><a class="button button-main" href="#dialog">Deschide Dialog</a></p></section>
+</section>
+<section class="wrap services" aria-labelledby="servicii">
+  <h2 id="servicii">Explorează platforma</h2>
+  <div class="service-grid">
+    <a class="service visit" href="#program"><div><h3>Program și contact</h3><p>Consultă informațiile de contact.</p></div><span aria-hidden="true">↗</span></a>
+    <a class="service reading" href="#resurse"><div><h3>Resurse digitale</h3><p>Resurse și lecturi de accesat online.</p></div><span aria-hidden="true">↗</span></a>
+    <a class="service media" href="#video"><div><h3>Galerie și live</h3><p>Fotografii, filmări și transmisiuni.</p></div><span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<section class="wrap home-news" aria-labelledby="ultimele">
+  <div class="section-heading"><h2 id="ultimele">Noutăți și evenimente</h2><a class="text-link" href="#noutati">Vezi toate <span aria-hidden="true">→</span></a></div>
+  <div id="home-news" class="article-grid"><p class="muted">Se încarcă anunțurile…</p></div>
+</section>
+</div><div data-preview-page="program" hidden><section class="wrap page">
+  <nav class="breadcrumbs" aria-label="Unde te afli"><a href="#acasa">Acasă</a><span aria-hidden="true">›</span><span>Program și contact</span></nav>
+  <div class="page-heading"><h1>Program și contact</h1><p>Informații despre platformă și program.</p></div>
+  <div class="split">
+    <section class="panel"><h2>Program de funcționare</h2><div id="schedule"><p class="muted">Se încarcă programul…</p></div></section>
+    <section class="panel contact-panel"><h2>Contact</h2><p>Platformă informațională independentă · Brusturoasa, județul Bacău.</p><div class="contacts"></div><a class="text-link" href="#dialog">Accesează Dialog <span aria-hidden="true">→</span></a></section>
+  </div>
+</section>
+</div><div data-preview-page="noutati" hidden><section class="wrap page">
+  <nav class="breadcrumbs" aria-label="Unde te afli"><a href="#acasa">Acasă</a><span aria-hidden="true">›</span><span>Noutăți și evenimente</span></nav>
+  <div class="page-heading"><h1>Noutăți și agenda culturală</h1><p>Ateliere, lecturi, expoziții și întâlniri de interes cultural.</p></div>
+  <div class="news-layout">
+    <section><h2>Evenimente în desfășurare și viitoare</h2><div id="events" class="article-list"><p class="muted">Se încarcă…</p></div>
+      <details class="agenda-history"><summary>Evenimente încheiate</summary><div id="events-past" class="article-list"></div></details>
+    </section>
+    <section><h2>Noutăți</h2><div id="news" class="article-list"><p class="muted">Se încarcă…</p></div></section>
+  </div>
+  <section class="agenda-sources" aria-labelledby="agenda-sources-title">
+    <h2 id="agenda-sources-title">Agendele instituțiilor culturale</h2>
+    <div class="article-grid" id="agenda-sources"></div>
+  </section>
+</section>
+</div><div data-preview-page="resurse" hidden><section class="wrap page">
+  <nav class="breadcrumbs" aria-label="Unde te afli"><a href="#acasa">Acasă</a><span aria-hidden="true">›</span><span>Resurse digitale</span></nav>
+  <div class="page-heading"><h1>Resurse digitale</h1><p>Resurse culturale, documente și materiale digitale.</p></div>
+  <section class="panel resource-note" aria-labelledby="europeana-title">
+    <h2 id="europeana-title">Europeana</h2>
+    <p><strong>Consultarea resurselor este gratuită și nu necesită abonament.</strong> Mesajul „Abonați-vă” de lângă formularul de e-mail se referă la buletinul informativ gratuit și opțional. Accesul la materialul integral depinde de instituția care o găzduiește.</p>
+    <div class="article-links"><a class="text-link" href="https://www.europeana.eu/ro">Deschide Europeana <span aria-hidden="true">↗</span></a><a href="https://www.europeana.eu/ro/faq">Cum accesezi o resursă <span aria-hidden="true">↗</span></a></div>
+  </section>
+  <section class="chosen-resources" aria-labelledby="lecturi">
+    <h2 id="lecturi">Resurse selectate</h2>
+    <p>Când este disponibilă o ediție autorizată în română, legătura <strong>Versiune în română</strong> apare lângă sursa originală.</p>
+    <div id="resources" class="article-grid"><p class="muted">Se încarcă resursele…</p></div>
+  </section>
+</section>
+</div><div data-preview-page="istorie" hidden><section class="wrap page">
+  <nav class="breadcrumbs" aria-label="Unde te afli"><a href="#acasa">Acasă</a><span aria-hidden="true">›</span><span>Istoria României</span></nav>
+  <div class="page-heading"><h1>Istoria României</h1><p>O cronologie de orientare, de la Antichitatea din spațiul carpato-dunărean la formarea statului român modern și la epoca contemporană. Fiecare perioadă trimite la surse pentru lectură.</p></div>
+  <ol class="history-list">
+    <li class="panel history-item">
+      <span class="period">Antichitate</span>
+      <h2>Geto-dacii și Dacia romană</h2>
+      <p>Comunitățile geto-dacice au întreținut relații economice și politice cu lumea greacă și romană. În urma războaielor din 101–102 și 105–106 d.Hr., o parte din teritoriul regatului lui Decebal a devenit provincie romană.</p>
+      <div class="article-links"><a class="text-link" href="https://www.mnir.ro/geto-dacii-si-vecinii-lor/">Geto-dacii și vecinii lor · MNIR</a><a href="https://www.mnir.ro/dacia-romana/">Dacia romană · MNIR</a><a href="https://daciajournal.ro/ro/arhiva/">Revista Dacia · Institutul de Arheologie „Vasile Pârvan”</a></div>
+    </li>
+    <li class="panel history-item">
+      <span class="period">Evul Mediu</span>
+      <h2>Formarea Țării Românești și a Moldovei</h2>
+      <p>Țara Românească și Moldova s-au constituit ca state medievale în secolul al XIV-lea. Arhiva Institutului de Istorie „Nicolae Iorga” reunește studii despre începuturile lor și despre societățile medievale din regiune.</p>
+      <div class="article-links"><a class="text-link" href="https://iini.ro/index.php/ro/arhiva-smim">Studii și Materiale de Istorie Medie · Institutul de Istorie „Nicolae Iorga”</a></div>
+    </li>
+    <li class="panel history-item">
+      <span class="period">1859 · Formarea statului modern</span>
+      <h2>Unirea Principatelor Române</h2>
+      <p>Alegerea lui Alexandru Ioan Cuza ca domn al Moldovei și al Țării Românești, în ianuarie 1859, a deschis calea constituirii statului român modern. Au urmat recunoașterea internațională, unificarea instituțiilor și reformele domniei lui Cuza.</p>
+      <div class="article-links"><a class="text-link" href="https://acad.ro/institutia/comunicate/2026/06_IAPop_Unirea1859.html">Semnificația Unirii de la 1859 · Academia Română</a><a href="https://biblioteca-digitala.ro/reviste/carte/iini/documente-privind-unirea-principatelor_vol-V_2007.pdf">Documente privind Unirea Principatelor · Institutul de Istorie „Nicolae Iorga” (PDF)</a></div>
+    </li>
+    <li class="panel history-item">
+      <span class="period">1877–1918</span>
+      <h2>Independența, Regatul și Marea Unire</h2>
+      <p>Independența proclamată în 1877 a fost recunoscută internațional în 1878. România a devenit regat în 1881. Unirile din 1918 au schimbat hotarele statului, iar Adunarea de la Alba Iulia din 1 decembrie este unul dintre reperele acestui proces.</p>
+      <div class="article-links"><a class="text-link" href="https://acad.ro/academica2002/rev2019/pag_acad2019_nr342_343_apr_mai.pdf">Independența României · Revista Academica (PDF)</a><a href="https://acad.ro/academica2002/rev2020/pag_acad2020_nr351_352_ian_feb.pdf">România devine regat · Revista Academica (PDF)</a><a href="https://acad.ro/academica2002/rev2022/pag_acad2022_nr375_ian.pdf">Marea Unire · Revista Academica (PDF)</a></div>
+    </li>
+    <li class="panel history-item">
+      <span class="period">Secolul al XX-lea</span>
+      <h2>De la România interbelică la căderea regimului comunist</h2>
+      <p>Secolul al XX-lea a cuprins perioada interbelică, Al Doilea Război Mondial și instaurarea regimului comunist. Monarhia a fost abolită în 1947, după abdicarea forțată a regelui Mihai I. Revoluția din decembrie 1989 a dus la căderea regimului comunist.</p>
+      <div class="article-links"><a class="text-link" href="https://www.iini.ro/ro/studii-si-materiale-de-istorie-contemporana">Studii și Materiale de Istorie Contemporană · Institutul de Istorie „Nicolae Iorga”</a><a href="https://www.iiccmer.ro/comunism/cronologie/">Cronologia comunismului · IICCMER</a></div>
+    </li>
+    <li class="panel history-item">
+      <span class="period">După 1989</span>
+      <h2>Transformări democratice și aderarea la Uniunea Europeană</h2>
+      <p>După 1989, România a trecut la un sistem politic pluralist. La 1 ianuarie 2007 a devenit stat membru al Uniunii Europene.</p>
+      <div class="article-links"><a class="text-link" href="https://www.iini.ro/ro/biblioteca-virtuala-0">Resurse digitale · Institutul de Istorie „Nicolae Iorga”</a><a href="https://european-union.europa.eu/principles-countries-history/eu-countries/romania_ro">România în Uniunea Europeană · Profil oficial</a></div>
+    </li>
+  </ol>
+</section>
+</div><div data-preview-page="dictionare" hidden><section class="wrap page">
+  <nav class="breadcrumbs" aria-label="Unde te afli"><a href="#acasa">Acasă</a><span aria-hidden="true">›</span><span>Dicționare</span></nav>
+  <div class="page-heading"><h1>Dicționare</h1><p>Deschide o categorie, apoi numele dicționarului pentru a vedea ce poți căuta în el și pentru a-l consulta la sursă.</p></div>
+  <div class="dictionary-list">
+    <details class="panel dictionary-group">
+      <summary>Scriere, pronunțare și gramatică</summary>
+      <details><summary>DOOM³ · Dicționarul ortografic, ortoepic și morfologic</summary><p>Verifici scrierea, accentul, pronunțarea și formele de plural, feminin sau conjugare. Este un dicționar normativ al Institutului de Lingvistică „Iorgu Iordan – Alexandru Rosetti”.</p><a class="text-link" href="https://doom.lingv.ro/">Deschide DOOM³</a></details>
+      <details><summary>ÎOOP⁶ · Îndreptarul ortografic, ortoepic și de punctuație</summary><p>Consulți regulile generale de ortografie, pronunțare și punctuație pe platforma Institutului de Lingvistică.</p><a class="text-link" href="https://doom.lingv.ro/ioop">Deschide Îndreptarul</a></details>
+      <details><summary>DCV · Dicționar de contexte verbale</summary><p>Vezi cu ce fel de complemente se poate construi un verb românesc, în funcție de sens.</p><a class="text-link" href="https://dcv.lingv.ro/">Deschide DCV</a></details>
+    </details>
+    <details class="panel dictionary-group">
+      <summary>Sensuri, istoria cuvintelor și etimologie</summary>
+      <details><summary>DEX · Dicționarul explicativ al limbii române</summary><p>Găsești sensuri și explicații. Legătura deschide fișa și căutarea pentru ediția academică din 2009, disponibilă pe platforma dexonline.</p><a class="text-link" href="https://dexonline.ro/sursa/dex09">Deschide DEX 2009</a></details>
+      <details><summary>MDA² · Micul dicționar academic</summary><p>Consulți definiții, variante și indicații de utilizare în ediția a doua a dicționarului academic, transcrisă pe dexonline.</p><a class="text-link" href="https://dexonline.ro/sursa/mda2">Deschide MDA²</a></details>
+      <details><summary>DLR · Dicționarul limbii române</summary><p>Urmărești sensurile și atestările în timp în dicționarul-tezaur al Academiei Române. Portalul oficial afișează materialul digitizat disponibil.</p><a class="text-link" href="https://dlr.lingv.ro/">Deschide DLR</a></details>
+      <details><summary>DELR · Dicționarul etimologic al limbii române</summary><p>Cauți originea cuvintelor și familiile lor în proiectul Institutului de Lingvistică al Academiei Române.</p><a class="text-link" href="https://delr.lingv.ro/">Deschide DELR</a></details>
+    </details>
+    <details class="panel dictionary-group">
+      <summary>Sinonime, antonime și vocabular recent</summary>
+      <details><summary>Dicționar de sinonime</summary><p>Cauți cuvinte cu sens apropiat. Fișa ediției prezintă autorii și proveniența definițiilor pe dexonline.</p><a class="text-link" href="https://dexonline.ro/sursa/sinonime">Deschide Dicționarul de sinonime</a></details>
+      <details><summary>Dicționar de antonime</summary><p>Cauți cuvinte cu sens opus. Fișa ediției prezintă autorul și proveniența definițiilor pe dexonline.</p><a class="text-link" href="https://dexonline.ro/sursa/antonime">Deschide Dicționarul de antonime</a></details>
+      <details><summary>Marele dicționar de neologisme</summary><p>Verifici sensul unor cuvinte și termeni intrați în uz mai recent, folosind ediția din 2008 listată pe dexonline.</p><a class="text-link" href="https://dexonline.ro/sursa/mdn08">Deschide Marele dicționar de neologisme</a></details>
+      <details><summary>Dicționar de cuvinte recente</summary><p>Consulți cuvinte și expresii recente consemnate în ediția a doua, cu sursa bibliografică indicată pe dexonline.</p><a class="text-link" href="https://dexonline.ro/sursa/dcr2">Deschide Dicționarul de cuvinte recente</a></details>
+    </details>
+    <details class="panel dictionary-group">
+      <summary>Bilingve · român–englez și englez–român</summary>
+      <details><summary>Român–englez · Lingea</summary><p>Cauți în engleză echivalentul unui cuvânt românesc. Lingea este editorul dicționarului bilingv. Căutarea de bază este gratuită.</p><a class="text-link" href="https://dict.com/romanian-english">Deschide dicționarul român–englez</a></details>
+      <details><summary>Englez–român · Lingea</summary><p>Cauți în română sensul unui cuvânt englezesc. Anunțurile despre abonare de la furnizor se referă la opțiuni suplimentare, cum este afișarea fără reclame.</p><a class="text-link" href="https://dict.com/englez-roman">Deschide dicționarul englez–român</a></details>
+    </details>
+  </div>
+</section>
+</div><div data-preview-page="despre" hidden><section class="wrap page">
+  <nav class="breadcrumbs" aria-label="Unde te afli"><a href="#acasa">Acasă</a><span aria-hidden="true">›</span><span>Despre platformă</span></nav>
+  <div class="page-heading"><h1>Despre platformă</h1><p>Proiect informațional independent, deschis celor interesați de cultură, informare și dialog.</p></div>
+  <div class="split">
+    <section class="panel"><h2>Informații de interes public</h2><div id="public-info"><p class="muted">Se încarcă informațiile…</p></div></section>
+    <aside class="panel contact-panel"><h2>Participă la dialog</h2><p>Consultă subiectele publicate și redactează propuneri.</p><a class="text-link" href="#dialog">Deschide Dialog <span aria-hidden="true">→</span></a></aside>
+  </div>
+</section>
+</div><div data-preview-page="video" hidden><section class="wrap page">
+  <nav class="breadcrumbs" aria-label="Unde te afli"><a href="#acasa">Acasă</a><span aria-hidden="true">›</span><span>Video și live</span></nav>
+  <div class="page-heading"><h1>Galerie, filmări și live</h1><p>Fotografii, înregistrări și transmisiuni publicate pe platformă.</p></div>
+  <section id="gallery-section" class="gallery-section">
+    <h2>Galerie foto</h2>
+    <div id="gallery-controls" hidden><button class="button button-border" id="gallery-prev" type="button">← Fotografii anterioare</button><button class="button button-border" id="gallery-next" type="button">Fotografii următoare →</button></div><div class="article-grid" id="media-gallery" tabindex="0" aria-label="Galerie foto derulabilă"></div>
+    <button class="button button-border" type="button" id="gallery-more" hidden>Afișează mai multe</button>
+  </section>
+  <section class="gallery-section"><h2>Filmări și videoclipuri</h2><div id="video-grid" class="article-grid"><p class="muted">Se verifică filmările publicate…</p></div></section>
+  <section class="gallery-section"><h2>Transmisiuni LIVE</h2><div id="live-grid" class="article-list"><p class="muted">Se verifică transmisiunile…</p></div></section>
+</section>
+</div><div data-preview-page="dialog" hidden><section class="wrap page">
+  <nav class="breadcrumbs" aria-label="Unde te afli"><a href="#acasa">Acasă</a><span aria-hidden="true">›</span><span>Dialog</span></nav>
+  <div class="page-heading"><h1>Dialog</h1><p>Subiecte, opinii și propuneri publicate de administrator.</p></div>
+  <section class="panel" aria-labelledby="dialog-compose-title" style="margin-bottom:20px"><h2 id="dialog-compose-title">Spune-ți părerea</h2><p>Redactează un mesaj. Nu include date personale sau informații confidențiale.</p><label for="visitor-opinion" style="display:block;margin-top:12px;font-weight:650">Mesajul tău</label><textarea id="visitor-opinion" maxlength="4000" rows="5" placeholder="Scrie o opinie sau o propunere…" style="width:100%;margin:8px 0;padding:12px;font:inherit;border:1px solid #879c90;border-radius:6px;resize:vertical"></textarea><div class="article-links"><button class="button button-main" type="button" id="copy-opinion">Copiază mesajul</button><a class="button button-border" id="dialog-contact-link" target="_blank" rel="noopener noreferrer" hidden>Deschide canalul de trimitere</a></div><p class="muted" id="dialog-contact-status">Canalul de trimitere nu este încă configurat. Textul poate fi copiat; nu este transmis automat.</p><p id="opinion-status" role="status"></p></section>
+  <div id="rubrics" class="article-grid"><p class="muted">Se încarcă subiectele…</p></div>
+</section>
+</div><div data-preview-page="accesibilitate" hidden><section class="wrap page">
+  <nav class="breadcrumbs" aria-label="Unde te afli"><a href="#acasa">Acasă</a><span aria-hidden="true">›</span><span>Declarație de accesibilitate</span></nav>
+  <div class="page-heading"><h1>Declarație de accesibilitate</h1></div>
+  <div class="panel policy-main"><p>Informații privind accesibilitatea proiectului independent.</p><h2>Contact</h2><p>Semnalați o problemă de accesibilitate sau cereți informațiile într-un format alternativ.</p><h2>Procedura de asigurare a respectării</h2><p><a href="https://www.adr.gov.ro/accesibilitate-site-uri-web">Cum sesizați autoritatea de monitorizare</a></p></div>
+</section>
+</div><div data-preview-page="confidentialitate" hidden><section class="wrap page">
+  <nav class="breadcrumbs" aria-label="Unde te afli"><a href="#acasa">Acasă</a><span aria-hidden="true">›</span><span>Confidențialitate</span></nav>
+  <div class="page-heading"><h1>Protecția datelor – GDPR</h1></div>
+  <div class="panel policy-main"><p>Acest proiect independent oferă informații și resurse. Nu trimite date personale prin rubrica Dialog.</p><h2>Solicitări privind datele personale</h2><p>Poți solicita informații despre prelucrarea datelor, accesul, rectificarea, ștergerea, restricționarea sau opoziția, în condițiile aplicabile.</p><p id="gdpr-public-status">Canalul dedicat nu este încă configurat.</p><p><a id="gdpr-public-link" hidden rel="noopener noreferrer" target="_blank" style="background:#19392e;color:white;padding:12px 16px;border-radius:6px;text-decoration:none">Deschide canalul pentru solicitări</a></p><p>Nu transmite CNP sau documente de identitate prin această platformă.</p><h2>Fotografii, filmări și LIVE</h2><p>Poți solicita informații despre materialele publicate în care apari, utilizând canalul de contact configurat.</p><section id="masurare"><h2>Statistica accesărilor</h2><p>Site-ul ține totaluri zilnice pe pagină, fără nume, e-mail, adresă IP sau istoric individual în statistici.</p><p>Opțional, poți accepta un cookie strict local cu un cod aleatoriu, valabil 30 de zile. Codul, ziua emiterii și ziua ultimei accesări apar doar în panoul privat. Îți poți retrage alegerea din subsolul oricărei pagini. Accesul la site rămâne liber.</p></section><p><a href="https://www.dataprotection.ro/">Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal</a></p></div>
+</section>
+</div></main>
+<footer class="footer">
+  <div class="wrap footer-main">
+    <div>
+      <div class="brand-type">Platformă de diverse</div>
+      <p class="footer-name">BRUSTUROASA OFF-ICIAL</p>
+      <p class="footer-place">Brusturoasa, județul Bacău</p>
+      <p class="footer-place">Proiect informațional independent</p>
+    </div>
+    <nav aria-label="Legături utile"><a href="#despre">Despre platformă</a><a href="#resurse">Resurse digitale</a><a href="#istorie">Istoria României</a><a href="#dictionare">Dicționare</a><a href="#video">Video și live</a></nav>
+    <nav aria-label="Informații pentru vizitatori"><a href="#program">Program și contact</a><a href="#accesibilitate">Accesibilitate</a><a href="#confidentialitate">Protecția datelor – GDPR</a></nav>
+    <details class="visitor-option" id="visitor-option" hidden>
+      <summary>Opțiuni de statistică</summary>
+      <p>Accesul este liber. Dacă dorești, poți accepta un cod aleatoriu pentru acest browser, valabil 30 de zile. Codul apare doar în panoul privat de administrare.</p>
+      <p><a href="#confidentialitate">Cum se numără accesările</a></p>
+      <button type="button" class="button button-border" id="visitor-enable">Accept codul opțional</button>
+      <button type="button" class="button button-border" id="visitor-disable" hidden>Retrag acordul</button>
+      <p id="visitor-message" role="status"></p>
+    </details>
+  </div>
+</footer>
+<script>
+'use strict';
+
+const el = id => document.getElementById(id);
+const dayLabels = {luni:'Luni', marti:'Marți', miercuri:'Miercuri', joi:'Joi', vineri:'Vineri', sambata:'Sâmbătă', duminica:'Duminică'};
+const infoLabels = {intro:'Prezentare', services:'Servicii și acces', collections:'Colecții', activities:'Activități', notes:'Precizări'};
+const officialAgendas = [
+  {institution:'Agenda culturală din Bacău', title:'Ateliere, întâlniri și lansări în Bacău', source:'https://www.bjbacau.ro/'},
+  {institution:'Resurse culturale naționale', title:'Evenimente culturale', source:'https://bibnat.ro/evenimente-culturale/'},
+  {institution:'Muzeul Național de Artă Timișoara', title:'Expoziții și întâlniri cu arta', source:'https://mnart.museum/evenimente-culturale/'},
+];
+const menu = el('menu');
+const menuButton = el('menu-button');
+const compact = window.matchMedia('(max-width: 1120px)');
+
+function node(tag, cls, text) {
+  const element = document.createElement(tag);
+  if (cls) element.className = cls;
+  if (text !== undefined && text !== null) element.textContent = text;
+  return element;
+}
+
+function empty(container, text) {
+  container.replaceChildren(node('p', 'empty', text));
+}
+
+function link(href, text, cls = 'text-link') {
+  const anchor = node('a', cls, text);
+  anchor.href = href;
+  return anchor;
+}
+
+function safeLink(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+
+function list(value) {
+  return Array.isArray(value) ? value : [];
+}
+
+function toggleMenu(open) {
+  menu.classList.toggle('open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+}
+
+function setMenu() {
+  menuButton.hidden = !compact.matches;
+  toggleMenu(false);
+}
+
+menu.classList.add('enhanced');
+setMenu();
+compact.addEventListener('change', setMenu);
+menuButton.addEventListener('click', () => toggleMenu(menuButton.getAttribute('aria-expanded') === 'false'));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.classList.contains('open')) {
+    toggleMenu(false);
+    menuButton.focus();
+  }
+});
+
+
+function formattedDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return '';
+  const date = new Date(value + 'T12:00:00');
+  return Number.isNaN(date.valueOf()) ? '' : new Intl.DateTimeFormat('ro', {dateStyle:'long'}).format(date);
+}
+
+function todayInRomania() {
+  return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Bucharest',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+}
+
+function renderAgenda(events) {
+  const today = todayInRomania();
+  const upcoming = events.filter(item => (item.end_date || item.date) >= today).sort((a,b) => a.date.localeCompare(b.date));
+  displayArticles('events', upcoming, 'event', true);
+  displayArticles('events-past', events.filter(item => (item.end_date || item.date) < today), 'event');
+  const sources = el('agenda-sources');
+  if (sources) {
+    sources.replaceChildren(...officialAgendas.map(item => {
+      const card = node('article', 'article');
+      card.append(node('h3', '', item.institution), link(item.source, 'Vezi agenda ↗'));
+      return card;
+    }));
+  }
+  renderTicker(upcoming.filter(item => item.featured !== false).slice(0,8));
+}
+
+function renderTicker(upcoming) {
+  const strip = el('agenda-strip');
+  const title = el('agenda-headline');
+  const meta = el('agenda-meta');
+  const previous = el('agenda-prev'), next = el('agenda-next'), pause = el('agenda-pause');
+  const items = upcoming.length ? upcoming : officialAgendas;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = motion.matches;
+  let index = 0;
+  let timer;
+  const render = () => {
+    const item = items[index];
+    title.textContent = item.title;
+    const slug = /^[A-Za-z0-9_-]{1,64}$/.test(item.id || '') ? item.id : '';
+    const details = '#noutati';
+    title.href = safeLink(item.source) || details;
+    meta.textContent = [formattedDate(item.date), item.institution].filter(Boolean).join(' · ');
+  };
+  const step = delta => {
+    index = (index + delta + items.length) % items.length;
+    render();
+  };
+  const sync = () => {
+    window.clearInterval(timer);
+    pause.textContent = paused ? 'Pornește' : 'Pauză';
+    pause.setAttribute('aria-label', paused ? 'Pornește rotația agendei' : 'Pune rotația pe pauză');
+    if (!paused && items.length > 1) {
+      timer = window.setInterval(() => {
+        if (!strip.matches(':hover') && !strip.contains(document.activeElement) && !document.hidden) step(1);
+      }, 8500);
+    }
+  };
+  previous.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  pause.addEventListener('click', () => { paused = !paused; sync(); });
+  motion.addEventListener('change', () => { paused = motion.matches; sync(); });
+  strip.querySelector('.agenda-controls').hidden = items.length < 2;
+  render();
+  sync();
+  strip.hidden = false;
+}
+
+function displayArticles(id, entries, kind, chronological = false) {
+  const root = el(id);
+  if (!root) return;
+  const labels = {event:'Eveniment', news:'Noutate'};
+  const emptyCopy = {event:'Momentan nu sunt evenimente publicate.',news:'Momentan nu sunt anunțuri publicate.',resource:'Momentan nu sunt resurse publicate.',mixed:'Noutățile și evenimentele vor apărea aici după publicare.'};
+  if (!entries.length) { empty(root, emptyCopy[kind]); return; }
+  const cards = entries.slice().sort((a, b) => (chronological ? 1 : -1) * String(a.date || '').localeCompare(String(b.date || ''))).slice(0, kind === 'mixed' ? 3 : 200);
+  root.replaceChildren(...cards.map(item => {
+    const card = node('article', 'article');
+    if (kind === 'event' && /^[A-Za-z0-9_-]{1,64}$/.test(item.id || '')) card.id = 'eveniment-' + item.id;
+    const date = kind === 'resource' ? '' : formattedDate(item.date);
+    const end = item.end_date && item.end_date !== item.date ? formattedDate(item.end_date) : '';
+    const header = [item.category || labels[item.kind || kind], [date,end].filter(Boolean).join(' – '), item.time].filter(Boolean);
+    if (header.length) card.append(node('p', 'article-kind', header.join(' · ')));
+    card.append(node('h3', '', item.title));
+    if ((kind === 'event' || item.kind === 'event') && safeLink(item.poster)) {
+      const image = node('img', 'event-poster');
+      image.src = safeLink(item.poster);
+      image.alt = item.poster_alt || ('Afiș: ' + (item.title || 'eveniment'));
+      image.loading = 'lazy'; image.decoding = 'async';
+      card.append(image);
+    }
+    if (item.place) card.append(node('p', '', item.place));
+    if (item.institution) card.append(node('p', '', 'Organizator: ' + item.institution));
+    if (item.body) card.append(node('p', 'article-description', item.body));
+    const url = safeLink(item.source);
+    const romanian = kind === 'resource' ? safeLink(item.romanian_source) : '';
+    if (url || romanian) {
+      const links = node('div', 'article-links');
+      if (url) links.append(link(url, romanian ? 'Sursa originală ↗' : kind === 'resource' ? 'Deschide resursa ↗' : 'Vezi sursa ↗'));
+      if (romanian) links.append(link(romanian, 'Versiune în română ↗'));
+      card.append(links);
+    }
+    return card;
+  }));
+}
+
+function renderProgram(program) {
+  const root = el('schedule');
+  if (!root) return;
+  if (program?.scope !== 'independent-v1' || !program.confirmed || !program.days) {
+    empty(root, 'Programul va fi publicat după confirmare.');
+    return;
+  }
+  const schedule = node('dl', 'schedule');
+  for (const [key, label] of Object.entries(dayLabels)) {
+    const line = node('div');
+    line.append(node('dt', '', label), node('dd', '', program.days[key] || 'Necomunicat'));
+    schedule.append(line);
+  }
+  root.replaceChildren(schedule);
+  if (program.notes) root.append(node('p', 'article-description', program.notes));
+}
+
+function renderInfo(info) {
+  const root = el('public-info');
+  if (!root) return;
+  if (info?.scope !== 'independent-v1' || !info.confirmed) {
+    empty(root, 'Informațiile despre servicii și colecții vor fi afișate după validare.');
+    return;
+  }
+  const content = node('div', 'info-list');
+  for (const [key, label] of Object.entries(infoLabels)) {
+    if (info[key]) content.append(node('h3', '', label), node('p', 'policy-text', info[key]));
+  }
+  root.replaceChildren(content);
+}
+
+function renderRubrics(data) {
+  const entries = list(data.rubrics);
+  const root = el('rubrics');
+  if (!root) return;
+  if (!entries.length) { empty(root, 'Momentan nu sunt subiecte publicate.'); return; }
+  root.replaceChildren(...entries.map(item => {
+    const card = node('article', 'article');
+    if (/^[A-Za-z0-9_-]{1,64}$/.test(item.id||'')) card.id = 'rubrica-' + item.id;
+    card.append(node('h3', '', item.title), node('p', 'article-description', item.body));
+    const url = safeLink(item.source);
+    if (url) card.append(link(url, item.link_label || 'Detalii ↗'));
+    return card;
+  }));
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.parentElement === root) target.scrollIntoView();
+}
+
+function fullScreen(container, video) {
+  if (container.requestFullscreen) {
+    container.requestFullscreen().catch(() => {
+      if (video?.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    });
+  } else if (video?.webkitEnterFullscreen) {
+    video.webkitEnterFullscreen();
+  }
+}
+
+function screenButton(player, video) {
+  const button = node('button', 'button button-border', 'Ecran complet');
+  button.type = 'button';
+  button.addEventListener('click', () => fullScreen(player, video));
+  if (!player.requestFullscreen && !video?.webkitEnterFullscreen) button.hidden = true;
+  return button;
+}
+
+function liveCard(live) {
+  const card = node('article', 'article media-card');
+  const player = node('div', 'media-player');
+  const controls = node('div', 'video-actions');
+  const tools = node('div', 'video-actions');
+  const status = node('p', 'muted');
+  status.setAttribute('role', 'status');
+  const directVideo = /^[A-Za-z0-9_-]{11}$/.test(live.youtube || '') ? live.youtube : '';
+  const automatic = !directVideo && Boolean(live.channel);
+  const load = node('button', 'button button-main', automatic ? 'Caută live și redă' : 'Redă transmisiunea');
+  load.type = 'button';
+  controls.append(load);
+  const official = directVideo ? 'https://www.youtube.com/watch?v=' + directVideo : safeLink(live.channel_url);
+  if (official) controls.append(link(official, 'Deschide pe YouTube ↗'));
+  const stop = node('button', 'button button-border', 'Oprește playerul');
+  stop.type = 'button';
+  tools.append(videoOrientationButton(player), screenButton(player), stop);
+  player.hidden = tools.hidden = true;
+  load.addEventListener('click', async () => {
+    load.disabled = true;
+    let video = directVideo;
+    try {
+      if (automatic) {
+        status.textContent = 'Se verifică transmisia pe canalul oficial…';
+        const result = await fetch('/api/live', {cache:'no-store'}).then(reply => reply.json());
+        if (!/^[A-Za-z0-9_-]{11}$/.test(result.youtube || '')) {
+          status.textContent = result.status === 'offline' ? 'Canalul nu are acum un live disponibil pe site. Poți verifica și pe YouTube.' :
+            'Căutarea în site este indisponibilă momentan. Folosește «Deschide pe YouTube».';
+          return;
+        }
+        video = result.youtube;
+      }
+      const frame = node('iframe');
+      frame.title = 'Transmisiune YouTube – ' + live.title;
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + video + '?autoplay=1';
+      frame.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.replaceChildren(frame);
+      player.hidden = tools.hidden = false;
+      status.textContent = '';
+      load.hidden = true;
+      stop.focus();
+    } catch {
+      status.textContent = 'Playerul nu se poate încărca. Folosește canalul oficial.';
+    } finally {
+      load.disabled = false;
+    }
+  });
+  stop.addEventListener('click', () => {
+    player.replaceChildren();
+    player.hidden = tools.hidden = true;
+    load.hidden = false;
+    load.focus();
+  });
+  card.append(node('p', 'article-kind', 'Transmisiune YouTube'), node('h3', '', live.title));
+  if (live.description) card.append(node('p', 'article-description', live.description));
+  card.append(node('p', 'muted', 'La redare, YouTube primește date despre conexiunea ta.'), controls, status, player, tools);
+  return card;
+}
+
+function recordingCard(video) {
+  const card = node('article', 'article media-card');
+  card.append(node('p', 'article-kind', 'Filmare publicată'), node('h3', '', video.title));
+  if (video.description) card.append(node('p', 'article-description', video.description));
+  const play = node('button', 'button button-border', 'Redă filmarea');
+  play.type = 'button';
+  const player = node('div', 'media-player');
+  player.hidden = true;
+  play.addEventListener('click', () => {
+    const element = node('video');
+    element.controls = true;
+    element.preload = 'none';
+    element.playsInline = true;
+    element.src = '/media/' + video.name;
+    element.setAttribute('aria-label', video.title);
+    if (/^[a-f0-9]{32}\.vtt$/.test(video.captions || '')) {
+      const captions = node('track');
+      captions.kind = 'captions'; captions.label = 'Română'; captions.srclang = 'ro'; captions.src = '/media/' + video.captions;
+      element.append(captions);
+    }
+    player.append(element);
+    player.hidden = false;
+    const fullscreen = screenButton(player, element);
+    play.replaceWith(fullscreen);
+    element.focus();
+    element.play().catch(() => {});
+  }, {once:true});
+  card.append(player, play);
+  return card;
+}
+
+// Ajustarea raportului de afisare nu modifica sursa filmarii.
+function videoOrientationButton(player) {
+  const button=node('button','button button-border','Format vertical');
+  button.type='button';
+  const sync=()=>{const portrait=player.classList.contains('is-portrait');button.textContent=portrait?'Format orizontal':'Format vertical';button.setAttribute('aria-pressed',String(portrait));};
+  button.addEventListener('click',()=>{player.classList.toggle('is-portrait');sync();});
+  sync();return button;
+}
+function facebookFrameUrl(url,player) {
+  const width=Math.max(1,Math.floor(player.getBoundingClientRect().width));
+  return 'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(url)+'&show_text=false&width='+width;
+}
+function externalVideoCard(item) {
+ const card=node('article','article media-card');
+ const kind=item.kind==='youtube'?'YouTube':item.kind==='facebook'?'Facebook':item.kind==='external'?'Sursă externă':'Filmare publicată';
+ card.append(node('p','article-kind','Filmare · '+kind),node('h3','',item.title||'Filmare'));
+ if(item.description)card.append(node('p','article-description',item.description));
+ let url='';try {const u=new URL(item.url);if(u.protocol==='https:')url=u.href;}catch{}
+ if(!url)return card;
+ if(item.kind==='external'&&!/\.(mp4|webm)$/i.test(new URL(url).pathname)){card.append(link(url,'Deschide videoclipul la sursă ↗'));return card;}
+ if(item.kind==='file'||item.kind==='external'){
+   if(item.kind==='file'&&!/^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/library-videos\/[a-zA-Z0-9-]+\.(mp4|webm)$/.test(url)){card.append(node('p','muted','Adresa filmării nu este validă.'));return card;}
+   const player=node('div','media-player'), v=node('video'), status=node('p','muted');
+   v.controls=true;v.preload='metadata';v.playsInline=true;v.src=url;v.setAttribute('aria-label',item.title||'Filmare');
+   v.addEventListener('error',()=>{status.textContent='Filmarea nu se poate încărca. Verificați dacă fișierul este disponibil și formatul este compatibil.';});
+   player.append(v);card.append(player,status,link(url,'Deschide filmarea ↗'));return card;
+ }
+ const controls=node('div','video-actions'),play=node('button','button button-main','Redă filmarea');play.type='button';
+ const outbound=link(url,kind==='facebook'?'Deschide pe Facebook ↗':kind==='youtube'?'Deschide pe YouTube ↗':'Deschide filmarea ↗');
+ controls.append(play,outbound);
+ const player=node('div','media-player');player.hidden=true;
+ const portrait=/\/(?:shorts|reels?|stories)\//i.test(new URL(url).pathname);
+ player.classList.toggle('is-portrait',portrait);
+ const tools=node('div','video-actions');tools.hidden=true;
+ const orientation=videoOrientationButton(player);
+ const stop=node('button','button button-border','Oprește redarea');stop.type='button';stop.hidden=true;
+ stop.addEventListener('click',()=>{player.replaceChildren();player.hidden=true;tools.hidden=true;stop.hidden=true;play.hidden=false;play.focus();});
+ tools.append(orientation,screenButton(player),stop);
+ let resizeTimer;
+ if(item.kind==='facebook'&&typeof ResizeObserver==='function'){
+   const observer=new ResizeObserver(()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{const frame=player.querySelector('iframe');if(player.hidden||!frame||document.fullscreenElement)return;const next=facebookFrameUrl(url,player);if(frame.src!==next)frame.src=next;},250);});
+   observer.observe(player);
+ }
+ play.addEventListener('click',()=>{
+   if(item.kind==='youtube'){
+     let id=''; try {const u=new URL(url),host=u.hostname.replace(/^www\./,'');
+       if(host==='youtu.be')id=u.pathname.split('/')[1]||'';
+       else if(['youtube.com','m.youtube.com','youtube-nocookie.com'].includes(host))id=u.pathname==='/watch'?u.searchParams.get('v'):(u.pathname.match(/^\/(?:shorts|live|embed)\/([^/?#]+)/)||[])[1];
+     }catch{}
+     if(!/^[A-Za-z0-9_-]{11}$/.test(id||''))return;
+     const iframe=node('iframe');iframe.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1';iframe.title='Videoclip YouTube: '+item.title;
+     iframe.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';player.replaceChildren(iframe);
+   }else if(item.kind==='facebook'){
+     player.hidden=false;
+     const iframe=node('iframe');iframe.src=facebookFrameUrl(url,player);iframe.title='Videoclip Facebook: '+item.title;
+     iframe.allow='encrypted-media; picture-in-picture; fullscreen';iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';player.replaceChildren(iframe);
+   }else if(item.kind==='file'){
+     if(!/^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/library-videos\/[a-zA-Z0-9-]+\.(mp4|webm)$/.test(url))return;
+     const video=node('video');video.controls=true;video.preload='metadata';video.playsInline=true;video.src=url;video.setAttribute('aria-label',item.title);player.replaceChildren(video);video.play().catch(()=>{});
+   }else return;
+   player.hidden=false;play.hidden=true;stop.hidden=false;tools.hidden=false;stop.focus();
+ });
+ card.append(node('p','muted','Redarea poate transmite date către platforma video. Pentru Facebook este posibil să fie necesară deschiderea directă.'),controls,player,tools);
+ return card;
+}
+
+function shareMedia(title,url){const address=new URL(location.href);address.hash='video';const body='Bună ziua,\n\nVă transmitem: '+title+'\n'+(safeLink(url)||address.href)+'\n\nGalerie și filmări: '+address.href;return link('mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(body),'Trimite prin e-mail');}
+function photoCard(photo) {
+  const card = node('article', 'article photo-card');
+  const source = safeLink(photo.url) || (/^[a-f0-9]{32}\.(png|jpg|webp)$/.test(photo.name||'') ? '/media/'+photo.name : '');
+  const image = node('img');
+  image.src = source;
+  image.addEventListener('error',()=>{image.hidden=true;full.hidden=true;card.append(node('p','muted','Fotografia nu este disponibilă.'));},{once:true});
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  image.alt = photo.description || photo.title || "Fotografie din galerie";
+  const full = link(source, '', 'photo-link');
+  full.setAttribute('aria-label', 'Deschide fotografia «' + photo.title + '»');
+  full.append(image);
+  card.append(full, node('h3', '', photo.title), node('p', '', photo.description),shareMedia(photo.title||'Fotografie',photo.url));
+  return card;
+}
+
+function renderMedia(video, live, gallery) {
+  const grid=el('video-grid'), liveGrid=el('live-grid'), target=el('media-gallery'), more=el('gallery-more');
+  if(!grid||!liveGrid||!target)return;
+  grid.replaceChildren();liveGrid.replaceChildren();target.replaceChildren();more.onclick=null;more.hidden=true;
+  const isVideo=item=>/^[a-f0-9]{32}\.(mp4|webm)$/.test(item?.name||'');
+  const isPhoto=item=>/^[a-f0-9]{32}\.(png|jpg|webp)$/.test(item?.name||'')||Boolean(safeLink(item?.url));
+  const isDirect=item=>['youtube','facebook','file','external'].includes(item?.kind);
+  if(isVideo(video))grid.append(recordingCard(video));
+  for(const item of list(video?.items))if(isDirect(item))grid.append(externalVideoCard(item));
+  const photos=[];
+  for(const item of list(gallery)){
+    if(isVideo(item))grid.append(recordingCard(item));
+    else if(isDirect(item))grid.append(externalVideoCard(item));
+    else if(isPhoto(item))photos.push(item);
+  }
+  for(const card of grid.children){const title=card.querySelector('h3')?.textContent||'Filmare';card.append(shareMedia(title));}
+  if(!grid.children.length)empty(grid,'Momentan nu sunt filmări publicate.');
+  if(live?.enabled!==false){
+    const url=safeLink(live?.external_url);
+    if(/^[A-Za-z0-9_-]{11}$/.test(live?.youtube||''))liveGrid.append(liveCard(live));
+    else if(url){
+      const host=new URL(url).hostname.toLowerCase();
+      if(['facebook.com','www.facebook.com','m.facebook.com','fb.watch'].includes(host)){
+        const card=externalVideoCard({...live,kind:'facebook',url});card.querySelector('.article-kind').textContent='Transmisiune LIVE · Facebook';liveGrid.append(card);
+      }else{
+        const card=node('article','article media-card');card.append(node('p','article-kind','Transmisiune LIVE'),node('h3','',live.title||'Transmisiune LIVE'),node('p','',live.description||''),link(url,'Deschide transmisiunea la sursă ↗'));liveGrid.append(card);
+      }
+    }else if(live?.channel){
+      const card=node('article','article media-card');card.append(node('h3','',live.title||'Transmisiune LIVE'),node('p','muted','Pentru redare integrată este necesar linkul direct către transmisiune.'));const official=safeLink(live.channel_url);if(official)card.append(link(official,'Deschide canalul oficial ↗'));liveGrid.append(card);
+    }
+  }
+  for(const card of liveGrid.children)card.append(shareMedia(card.querySelector('h3')?.textContent||'Transmisiune LIVE'));
+  if(!liveGrid.children.length)empty(liveGrid,'Momentan nu este afișată nicio transmisiune LIVE.');
+  el('gallery-section').hidden=false;
+  el('gallery-controls').hidden=true;
+  if(!photos.length){empty(target,'Momentan nu sunt fotografii publicate.');return;}
+  target.append(...photos.map(photoCard));target.scrollLeft=0;el('gallery-controls').hidden=photos.length<2; const move=direction=>{const first=target.querySelector('.photo-card');target.scrollBy({left:direction*((first?.getBoundingClientRect().width||240)+16),behavior:'smooth'});};el('gallery-prev').onclick=()=>move(-1);el('gallery-next').onclick=()=>move(1);
+}
+
+function visitorStatistics() {
+  if (!String(document.body.dataset.source || '').startsWith('/api/public')) return;
+  const settings = el('visitor-option'), enable = el('visitor-enable'), disable = el('visitor-disable');
+  const message = el('visitor-message');
+  const page = location.pathname.replace(/\/+$/, '') + '/';
+  const send = async action => {
+    const response = await fetch('/api/vizite', {
+      method:'POST', cache:'no-store', headers:{'Content-Type':'application/json'}, body:JSON.stringify({action, page}),
+    });
+    if (!response.ok) throw new Error('Statistica nu este disponibilă momentan.');
+    return response.json();
+  };
+  const render = state => {
+    enable.hidden = state.registered;
+    disable.hidden = !state.registered;
+    message.textContent = state.registered ? 'Codul este activ până la ' + formattedDate(state.expires) + '.' : '';
+    settings.hidden = false;
+  };
+  const change = async (button, action) => {
+    button.disabled = true;
+    try {
+      render(await send(action));
+      if (action === 'withdraw') message.textContent = 'Codul a fost șters.';
+    } catch (error) {
+      message.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  };
+  enable.addEventListener('click', () => change(enable, 'consent'));
+  disable.addEventListener('click', () => change(disable, 'withdraw'));
+  send('view').then(render).catch(() => {});
+}
+
+let publicRevision = null;
+let staticStatusSnapshot = null;
+async function readStaticSiteStatus() {
+  const response = await fetch('./site-status.json?check=' + Date.now(), {cache:'no-store'});
+  if (!response.ok) throw Error('Fișierul de stare nu a fost găsit.');
+  const json = await response.json();
+  return json?.maintenance && typeof json.maintenance.enabled === 'boolean'
+    ? json.maintenance
+    : {enabled:false, message:''};
+}
+function applyMaintenance(content) {
+  const maintenance = content && content.maintenance && content.maintenance.enabled === true;
+  document.body.classList.toggle('maintenance', !!maintenance);
+  el('maintenance-view').hidden = !maintenance;
+  if (maintenance) {
+    el('maintenance-message').textContent = String(content.maintenance.message || 'Site-ul este temporar indisponibil pentru actualizări. Vă mulțumim pentru înțelegere.').slice(0, 500);
+    document.title = 'Mentenanță · BRUSTUROASA OFF-ICIAL';
+  }
+  return !!maintenance;
+}
+function gdprSafeUrl(value){try{const u=new URL(String(value||'').trim());return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';}catch{return '';}}
+function renderGdpr(data){const config=data.gdpr||{};const url=gdprSafeUrl(config.url);const enabled=config.scope==='independent-v1'&&config.enabled===true&&!!url;const link=document.getElementById('gdpr-public-link');link.hidden=!enabled;if(enabled)link.href=url;else link.removeAttribute('href');document.getElementById('gdpr-public-status').textContent=enabled?'Utilizează canalul dedicat configurat pentru această platformă.':'Canalul dedicat nu este încă configurat.';}
+function renderDialogContact(data){const cfg=data.dialog_contact||{};const url=gdprSafeUrl(cfg.url);const link=el('dialog-contact-link');link.hidden=!(cfg.enabled===true&&url);if(!link.hidden)link.href=url;else link.removeAttribute('href');el('dialog-contact-status').textContent=!link.hidden?'Copiază textul, apoi deschide canalul de trimitere. Mesajul nu se transmite automat.':'Canalul de trimitere nu este încă configurat. Textul poate fi copiat; nu este transmis automat.';}
+el('copy-opinion').addEventListener('click',async()=>{const text=el('visitor-opinion').value.trim();const status=el('opinion-status');if(!text){status.textContent='Scrie mai întâi un mesaj.';el('visitor-opinion').focus();return;}try{await navigator.clipboard.writeText(text);status.textContent='Mesaj copiat. Nu a fost transmis.';}catch{el('visitor-opinion').focus();el('visitor-opinion').select();status.textContent='Selectat pentru copiere manuală (Ctrl+C).';}});
+async function loadPublicData() {
+  try {
+    let data;
+    if (window.LibraryCloud?.enabled) {
+      const result = await window.LibraryCloud.read();
+      publicRevision = result.revision;
+      data = result.data;
+    } else {
+      // Găzduire statică GitHub Pages: pagină deschisă, date reale publicate prin fișiere.
+      // Nu simulăm un backend și nu publicăm date demonstrative.
+      const [contentResponse, statusResult] = await Promise.all([
+        fetch('./biblioteca-data.json?check=' + Date.now(), {cache:'no-store'}),
+        readStaticSiteStatus().catch(() => ({enabled:false, message:''}))
+      ]);
+      if (!contentResponse.ok) throw Error('Fișierul de date JSON lipsește din depozit.');
+      data = await contentResponse.json();
+      staticStatusSnapshot = JSON.stringify(statusResult);
+      data.maintenance = statusResult;
+    }
+    if (applyMaintenance(data)) return;
+    if (data._status === 'live') {
+      const note = document.querySelector('.preview-note');
+      if (note) note.hidden = true;
+    }
+
+    const news = list(data.news), events = list(data.events);
+    displayArticles('home-news', [...news.map(item => ({...item, kind:'news'})), ...events.map(item => ({...item, kind:'event'}))], 'mixed');
+    displayArticles('news', news, 'news');
+    renderAgenda(events);
+    displayArticles('resources', list(data.resources), 'resource');
+    renderProgram(data.program);
+    renderInfo(data.public_info);
+    renderMedia(data.video, data.live, data.gallery);
+    renderRubrics(data);
+    renderGdpr(data);
+    renderDialogContact(data);
+  } catch (error) {
+    // Nu blocăm artificial pagina statică atunci când o resursă lipsește.
+    applyMaintenance({maintenance: {enabled:!!window.LibraryCloud?.enabled,
+      message:'Platforma este temporar indisponibilă. Vă rugăm să reveniți mai târziu.'}});
+    if (!window.LibraryCloud?.enabled) {
+
+      displayArticles('home-news', [], 'mixed');
+      displayArticles('news', [], 'news');
+      displayArticles('resources', [], 'resource');
+    }
+    const warning = el('sync-alert');
+    warning.textContent = 'Conexiunea la date este temporar indisponibilă. Reîncărcați pagina mai târziu.';
+    warning.hidden = !!window.LibraryCloud?.enabled;
+    for (const id of ['home-news','news','events','resources','schedule','public-info','video-grid','live-grid','media-gallery','rubrics']) {
+      if (el(id)) empty(el(id), 'Informațiile nu se pot încărca acum. Încearcă din nou mai târziu.');
+    }
+    console.warn('Nu se pot încărca datele platformei:', error.message);
+  } finally { document.documentElement.classList.remove('sync-loading'); }
+}
+// Toate paginile folosesc aceeași bază de date. Modificările online sunt preluate
+// la următoarea verificare; reîncărcarea evită multiplicarea ascultătorilor din UI.
+async function checkForPublishedChanges() {
+  if (!window.LibraryCloud?.enabled || publicRevision === null || document.hidden) return;
+  try {
+    const result = await window.LibraryCloud.read();
+    if (result.revision !== publicRevision) location.reload();
+  } catch { /* Nu ștergem conținutul deja încărcat la o eroare temporară */ }
+}
+if (window.LibraryCloud?.enabled) {
+  setInterval(checkForPublishedChanges, 20000);
+  window.addEventListener('focus', checkForPublishedChanges);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkForPublishedChanges(); });
+} else {
+  // Starea ON/OFF din GitHub este verificată și pe pagina publică.
+  async function refreshStaticSiteStatus() {
+    if (document.hidden || staticStatusSnapshot === null) return;
+    try {
+      const latest = JSON.stringify(await readStaticSiteStatus());
+      if (latest !== staticStatusSnapshot) location.reload();
+    } catch { /* dacă GitHub este temporar indisponibil, păstrăm afișarea curentă */ }
+  }
+  setInterval(refreshStaticSiteStatus, 20000);
+  window.addEventListener('focus', refreshStaticSiteStatus);
+}
+
+loadPublicData();
+visitorStatistics();
+
+const previewPages = Array.from(document.querySelectorAll('[data-preview-page]'));
+
+function showPreviewPage() {
+  const original = location.hash.slice(1);
+  const requested = original === 'rubrici' ? 'dialog' : original;
+  if (requested === 'continut') return;
+  const active = previewPages.some(view => view.dataset.previewPage === requested) ? requested : 'acasa';
+  for (const view of previewPages) view.hidden = view.dataset.previewPage !== active;
+  for (const link of document.querySelectorAll('#menu a')) {
+    if (link.hash === '#' + active) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  toggleMenu(false);
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',showPreviewPage);
+showPreviewPage();
+
+</script>
+</body>
+</html>
