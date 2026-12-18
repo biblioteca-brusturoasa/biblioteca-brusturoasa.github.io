@@ -7,6 +7,6 @@ function safeUrl(s){try{const u=new URL(s);return u.protocol==='https:'?u.href:'
 function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function phase(r,d=today()){if(r.kind!=='event')return '—';if(r.end&&d>r.end)return 'Finalizat';if(r.start&&d<r.start)return 'Planificat';return r.start?'Activ':'Fără dată'}
 function approved(rows,d=today()){return rows.filter(r=>r.approved===true&&['page','event','knowledge'].includes(r.kind)&&(!r.publish||r.publish<=d)).map(({id,kind,title,body,url,start,end,publish})=>({id,kind,title,body,url:safeUrl(url),start,end,publish}))}
-function fromCatalog(data){return ['books','events','news','resources','rubrics'].flatMap(k=>(Array.isArray(data[k])?data[k]:[]).filter(x=>x&&typeof x==='object').map(x=>({title:String(x.title||x.name||'Resursă'),body:[x.author,x.genre,x.isbn,x.body,x.description,x.date].filter(v=>typeof v==='string').join(' · '),url:safeUrl(x.source||x.url||x.link),kind:k}))) }
+function fromCatalog(data){return ['events','news','resources','rubrics'].flatMap(k=>(Array.isArray(data[k])?data[k]:[]).filter(x=>x&&typeof x==='object').map(x=>({title:String(x.title||x.name||'Resursă'),body:[x.author,x.genre,x.body,x.description,x.date].filter(v=>typeof v==='string').join(' · '),url:safeUrl(x.source||x.url||x.link),kind:k}))) }
 const api={norm,search,safeUrl,phase,approved,fromCatalog,today};if(typeof module!=='undefined')module.exports=api;else root.NF=api;
 })(globalThis);
