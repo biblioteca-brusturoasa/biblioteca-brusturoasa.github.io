@@ -1,4 +1,4 @@
-/* Bibliotecă: acces REST la Supabase. NU conține parole sau chei privilegiate. */
+/* Platformă: acces REST la Supabase. NU conține parole sau chei privilegiate. */
 (function () {
   'use strict';
   const conf = window.BIBLIOTECA_CONFIG || {};
@@ -62,7 +62,7 @@
     const me = await authed('/rest/v1/library_admins?select=user_id&user_id=eq.' + encodeURIComponent(s.user.id));
     if (!Array.isArray(me) || !me.length) {
       store(null);
-      throw Error('Contul există, dar nu este autorizat să administreze biblioteca. Solicitați înregistrarea UID-ului în library_admins.');
+      throw Error('Contul există, dar nu este autorizat să administreze platforma. Solicitați înregistrarea UID-ului în library_admins.');
     }
     return s.user;
   }
@@ -91,7 +91,7 @@
       body: JSON.stringify({content:data})
     });
     if (!Array.isArray(rows) || rows.length === 0) {
-      throw Error('Conflict: alt bibliotecar a publicat între timp. Descărcați o copie, apoi reîncărcați datele publicate.');
+      throw Error('Conflict: alt administrator a publicat între timp. Descărcați o copie, apoi reîncărcați datele publicate.');
     }
     return {revision: Number(rows[0].revision), updatedAt: rows[0].updated_at};
   }
