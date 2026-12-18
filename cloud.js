@@ -122,7 +122,40 @@
     return {path, url:url + '/storage/v1/object/public/library-videos/' + path};
   }
 
-  window.LibraryCloud = Object.freeze({enabled, read, login, logout, authorized, publish, uploadPoster, uploadVideo,
+  const CHAT_TABLE='/rest/v1/dialog_social_v1';
+  const CHAT_FIELDS='id,nickname,body,created_at,hidden,file_name,file_mime,file_size';
+  function chatQuery(before) {
+    const q=new URLSearchParams({select:CHAT_FIELDS,order:'created_at.desc,id.desc',limit:'50'});
+    if (before) {
+      if (!/^[0-9a-f-]{36}$/i.test(before.id)||!/^\d{4}-\d{2}-\d{2}T[0-9:.+Z-]+$/.test(before.created_at)) throw Error('Cursor invalid.');
+      q.set('or','(created_at.lt.'+before.created_at+',and(created_at.eq.'+before.created_at+',id.lt.'+before.id+'))');
+    }
+    return CHAT_TABLE+'?'+q.toString();
+  }
+  async function chatList(before=null, admin=false) {return admin?authed(chatQuery(before)):req(chatQuery(before));}
+  async function chatPost(payload) {
+    return req(CHAT_TABLE,{method:'POST',headers:{'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(payload)});
+  }
+  function chatRow(id,fields) {
+    if(!/^[a-f0-9-]{36}$/i.test(id))throw Error('Identificator invalid.');
+    return CHAT_TABLE+'?id=eq.'+encodeURIComponent(id)+'&select='+fields;
+  }
+  async function chatAttachment(id,admin=false) {
+    const path=chatRow(id,'file_name,file_mime,file_size,file_b64');
+    const rows=await (admin?authed(path):req(path));
+    if(!Array.isArray(rows)||!rows[0]?.file_b64)throw Error('Documentul nu mai este disponibil.');
+    return rows[0];
+  }
+  async function chatModerate(id,action) {
+    if(!['hide','show','delete'].includes(action))throw Error('Acțiune necunoscută.');
+    const path=chatRow(id,'id,hidden');
+    const opts={method:action==='delete'?'DELETE':'PATCH',headers:{'Prefer':'return=representation','Content-Type':'application/json'}};
+    if(action!=='delete')opts.body=JSON.stringify({hidden:action==='hide'});
+    const rows=await authed(path,opts);
+    if(!Array.isArray(rows)||!rows.length)throw Error('Acțiunea nu a fost autorizată sau mesajul nu mai există.');
+  }
+
+  window.LibraryCloud = Object.freeze({enabled, read, login, logout, authorized, publish, uploadPoster, uploadVideo, chatList, chatPost, chatAttachment, chatModerate,
     get email() { return session?.user?.email || ''; },
     get hasSession() { return !!session?.access_token; },
     get url() { return url; }

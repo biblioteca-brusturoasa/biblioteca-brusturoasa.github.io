@@ -181,19 +181,19 @@ h3{font-size:25px;color:var(--green)}
   .header .nav{width:100%;flex-wrap:wrap;gap:5px 18px;padding-bottom:6px}
   .header .nav:not(.open).enhanced{display:none}
 }
-.agenda-strip{background:#1b3b31;color:#fffdf8;border-bottom:1px solid #143129}
-.agenda-line{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;min-height:62px;padding-block:8px}
-.agenda-name{font-weight:750;font-size:.79rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#f3d49c;white-space:nowrap}
-.agenda-message{min-width:0;padding-inline:18px;border-inline-start:1px solid #648275}
-.agenda-message a{font-weight:630;color:inherit;display:block;overflow-wrap:anywhere}
-.agenda-message span{font-size:.81rem;color:#d9e6dc;display:block}
-.agenda-controls{display:flex;gap:4px;align-items:center}
-.agenda-controls button{background:transparent;color:white;border:1px solid #718d7f;border-radius:4px;padding:3px 8px;min-width:33px;min-height:33px;font-size:.85rem}
-.agenda-controls button:hover{background:#315a48}
-.agenda-controls button:focus-visible,.agenda-line a:focus-visible{outline-color:#ffd594}
-.agenda-history,.agenda-sources,.gallery-section{margin-top:28px}
-.agenda-history summary,.visitor-option summary{cursor:pointer;font-weight:700}
-.agenda-history .article-list,.agenda-sources .article-grid,.gallery-section .article-grid{margin-top:12px}
+.apostroafe-strip{background:#1b3b31;color:#fffdf8;border-bottom:1px solid #143129}
+.apostroafe-line{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;min-height:62px;padding-block:8px}
+.apostroafe-name{font-weight:750;font-size:.79rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#f3d49c;white-space:nowrap}
+.apostroafe-message{min-width:0;padding-inline:18px;border-inline-start:1px solid #648275}
+.apostroafe-message a{font-weight:630;color:inherit;display:block;overflow-wrap:anywhere}
+.apostroafe-message span{font-size:.81rem;color:#d9e6dc;display:block}
+.apostroafe-controls{display:flex;gap:4px;align-items:center}
+.apostroafe-controls button{background:transparent;color:white;border:1px solid #718d7f;border-radius:4px;padding:3px 8px;min-width:33px;min-height:33px;font-size:.85rem}
+.apostroafe-controls button:hover{background:#315a48}
+.apostroafe-controls button:focus-visible,.apostroafe-line a:focus-visible{outline-color:#ffd594}
+.events-history,.gallery-section{margin-top:28px}
+.events-history summary,.visitor-option summary{cursor:pointer;font-weight:700}
+.events-history .article-list,.gallery-section .article-grid{margin-top:12px}
 .photo-card{display:grid;gap:8px;align-content:start}
 .photo-card img{width:100%;aspect-ratio:4/3;display:block;object-fit:cover;border-radius:4px;background:#eaece4}
 .photo-card p{color:var(--muted)}
@@ -202,9 +202,9 @@ h3{font-size:25px;color:var(--green)}
 .visitor-option p{margin:7px 0}
 .visitor-option .button{font-size:.85rem;padding-block:5px;color:inherit}
 @media(max-width:670px){
-  .agenda-line{grid-template-columns:1fr auto;gap:5px 11px}
-  .agenda-name{grid-column:1/-1}
-  .agenda-message{padding:0;border:0;line-height:1.35}
+  .apostroafe-line{grid-template-columns:1fr auto;gap:5px 11px}
+  .apostroafe-name{grid-column:1/-1}
+  .apostroafe-message{padding:0;border:0;line-height:1.35}
 }
 
 
@@ -215,8 +215,8 @@ h3{font-size:25px;color:var(--green)}
 .maintenance-view .maintenance-symbol{font-size:34px;line-height:1.3;margin-bottom:15px}
 .maintenance-view h1{font-size:clamp(34px,5vw,53px);margin-bottom:16px}
 .maintenance-view p{color:var(--muted);margin:12px auto;max-width:610px;white-space:pre-line}
-html.sync-loading main,html.sync-loading .agenda-strip{visibility:hidden}
-body.maintenance main,body.maintenance .agenda-strip{display:none!important}
+html.sync-loading main,html.sync-loading .apostroafe-strip{visibility:hidden}
+body.maintenance main,body.maintenance .apostroafe-strip{display:none!important}
 body.maintenance .maintenance-view{display:block!important}
 .sync-alert{padding:10px 14px;background:#fff0dc;color:#634521;text-align:center}
 
@@ -228,7 +228,10 @@ body.maintenance .maintenance-view{display:block!important}
 <script src="./config.js"></script>
 <script src="./cloud.js"></script>
 <script>document.documentElement.classList.add("sync-loading");</script>
-<style>#media-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:4px 2px 14px}#media-gallery .photo-card{flex:0 0 clamp(230px,32vw,340px);scroll-snap-align:start}#gallery-controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}#gallery-controls[hidden]{display:none!important}</style></head>
+<style>#media-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:4px 2px 14px}#media-gallery .photo-card{flex:0 0 clamp(230px,32vw,340px);scroll-snap-align:start}#gallery-controls{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}#gallery-controls[hidden]{display:none!important}</style><style>
+.social-chat{border:1px solid var(--line);border-radius:11px;padding:20px;margin-top:24px;margin-bottom:26px;background:#fff}.social-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.social-head h2{margin:0 0 3px;color:var(--green)}.social-head p,.social-note{font-size:.88rem;color:var(--muted);margin:0}.social-online{border:1px solid var(--line);border-radius:20px;padding:5px 10px;font-size:.78rem;color:var(--green)}.social-tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:8px 0}.social-tools .button{font-size:.86rem;padding:7px 12px}.social-feed{height:clamp(280px,44vh,420px);overflow:auto;border:1px solid #d5dfd4;background:#f3f6f1;border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:9px;overscroll-behavior:contain}.social-message{background:#fff;border:1px solid #e0e6df;border-radius:7px;padding:11px 13px;width:fit-content;max-width:95%;min-width:120px;overflow-wrap:anywhere}.social-message header{display:flex;gap:10px;justify-content:space-between;align-items:baseline;color:#284a39;flex-wrap:wrap}.social-message time{font-size:.75rem;color:#596c61}.social-message p{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0}.social-file{background:#e8f0e5;border:1px solid #c8d6c6;border-radius:5px;padding:7px 12px;margin:9px 0 0;color:#204635;font:inherit;cursor:pointer;max-width:100%;overflow-wrap:anywhere}.social-form{display:grid;gap:6px;margin-top:14px}.social-form label{font-weight:650;font-size:.87rem}.social-form input:not([type=checkbox]),.social-form textarea{width:100%;border:1px solid #9cad9c;border-radius:6px;background:#fff;padding:9px 11px;font:inherit}.social-form textarea{resize:vertical;min-height:84px}.social-form .social-check{font-weight:400;display:flex;gap:8px;align-items:flex-start;color:#4f6257;font-size:.83rem;margin-top:4px}.social-check input{flex-shrink:0;margin-top:4px}.social-note{margin-top:7px}.social-form #chat-send-status{font-size:.85rem;color:#405b4c}.social-chat button:disabled{opacity:.55;cursor:not-allowed}#chat-dialog-host .social-chat{width:100%;max-width:none;padding:18px;margin-top:0}
+@media(max-width:600px){.social-chat{padding:14px}.social-feed{height:330px;padding:9px}.social-head h2{font-size:25px}.social-message{max-width:100%}}
+</style></head>
 <body>
 <a class="skip" href="#continut">Sari la conținut</a>
 <p class="identity-note">Proiect independent · Nu reprezintă o autoritate publică.</p>
@@ -242,14 +245,14 @@ body.maintenance .maintenance-view{display:block!important}
     <nav class="nav" id="menu" aria-label="Meniu principal"><a href="#acasa" aria-current="page">Acasă</a><a href="#dialog">Dialog</a><a href="#noutati" >Noutăți și evenimente</a><a href="#resurse" >Resurse digitale</a><a href="#istorie" >Istorie</a><a href="#dictionare" >Dicționare</a><a href="#video" >Galerie și live</a><a href="#program" class="nav-visit">Program și contact</a><a href="#confidentialitate">Protecția datelor – GDPR</a><a href="./neuroform/">NeuroForm</a><a href="./neuroform/#filme">🎬 Filme românești</a></nav>
   </div>
 </header>
-<aside class="agenda-strip" id="agenda-strip" aria-label="Agenda culturală" hidden>
-  <div class="wrap agenda-line">
-    <a class="agenda-name" href="#noutati">Agenda culturală</a>
-    <div class="agenda-message"><a href="#noutati" id="agenda-headline"></a><span id="agenda-meta"></span></div>
-    <div class="agenda-controls">
-      <button type="button" id="agenda-prev" aria-label="Evenimentul anterior">‹</button>
-      <button type="button" id="agenda-pause" aria-label="Pune rotația pe pauză">Pauză</button>
-      <button type="button" id="agenda-next" aria-label="Evenimentul următor">›</button>
+<aside class="apostroafe-strip" id="apostroafe-strip" aria-label="D'ale Brusturoasei" hidden>
+  <div class="wrap apostroafe-line">
+    <a class="apostroafe-name" href="#dialog">D'ale Brusturoasei</a>
+    <div class="apostroafe-message"><a href="#dialog" id="apostroafe-headline"></a><span id="apostroafe-meta"></span></div>
+    <div class="apostroafe-controls">
+      <button type="button" id="apostroafe-prev" aria-label="Subiectul anterior">‹</button>
+      <button type="button" id="apostroafe-pause" aria-label="Pune rotația pe pauză">Pauză</button>
+      <button type="button" id="apostroafe-next" aria-label="Subiectul următor">›</button>
     </div>
   </div>
 </aside>
@@ -269,6 +272,19 @@ body.maintenance .maintenance-view{display:block!important}
   </div>
   <section class="panel dialog-hero"><h2>Dialog</h2><p>Vezi subiectele publicate și redactează o opinie sau o propunere.</p><p style="margin-top:16px"><a class="button button-main" href="#dialog">Deschide Dialog</a></p></section>
 </section>
+<div id="chat-home-host"><section id="chat-public" class="wrap social-chat" aria-labelledby="chat-public-title">
+ <div class="social-head"><div><h2 id="chat-public-title">Conversație publică</h2><p>Socializare liberă · D'ale Brusturoasei</p></div><span class="social-online" id="chat-live-status" role="status">Se conectează…</span></div>
+ <div class="social-tools"><button class="button button-border" id="chat-older" type="button" disabled>Mesaje mai vechi</button><button class="button button-border" id="chat-recent" type="button" hidden>Mesaje recente</button><button class="button button-border" id="chat-refresh" type="button">Actualizează</button></div>
+ <div class="social-feed" id="chat-feed" tabindex="0" role="region" aria-label="Conversația publică"><p class="muted">Se încarcă mesajele…</p></div>
+ <form id="chat-compose" class="social-form">
+  <label for="chat-nickname">Pseudonim (opțional)</label><input id="chat-nickname" maxlength="40" autocomplete="off" placeholder="Vizitator">
+  <label for="chat-body">Mesaj</label><textarea id="chat-body" rows="3" maxlength="4000" placeholder="Scrie un mesaj pentru comunitate…"></textarea>
+  <label for="chat-attachment">Atașează document (opțional, PDF, DOCX, TXT, maximum 2 MB)</label><input id="chat-attachment" type="file" accept=".pdf,.docx,.txt">
+  <label class="social-check"><input id="chat-public-confirm" type="checkbox" required> Înțeleg că mesajul, pseudonimul și documentul vor fi vizibile public. Nu public date personale ale altora sau documente confidențiale.</label>
+  <div class="social-tools"><button class="button button-main" id="chat-send" type="submit" disabled>Trimite mesajul</button><span id="chat-send-status" role="status"></span></div>
+ </form>
+ <p class="social-note">Publicarea este imediată. Pseudonimele sunt alese de vizitatori și nu sunt verificate. Administratorul poate ascunde sau elimina conținut. Atașamentele provin de la vizitatori și nu sunt scanate automat: descarcă numai documente în care ai încredere.</p>
+</section></div>
 <section class="wrap services" aria-labelledby="servicii">
   <h2 id="servicii">Explorează platforma</h2>
   <div class="service-grid">
@@ -291,17 +307,13 @@ body.maintenance .maintenance-view{display:block!important}
 </section>
 </div><div data-preview-page="noutati" hidden><section class="wrap page">
   <nav class="breadcrumbs" aria-label="Unde te afli"><a href="#acasa">Acasă</a><span aria-hidden="true">›</span><span>Noutăți și evenimente</span></nav>
-  <div class="page-heading"><h1>Noutăți și agenda culturală</h1><p>Ateliere, lecturi, expoziții și întâlniri de interes cultural.</p></div>
+  <div class="page-heading"><h1>Noutăți și evenimente</h1><p>Noutăți și activități publicate pe platformă.</p></div>
   <div class="news-layout">
     <section><h2>Evenimente în desfășurare și viitoare</h2><div id="events" class="article-list"><p class="muted">Se încarcă…</p></div>
-      <details class="agenda-history"><summary>Evenimente încheiate</summary><div id="events-past" class="article-list"></div></details>
+      <details class="events-history"><summary>Evenimente încheiate</summary><div id="events-past" class="article-list"></div></details>
     </section>
     <section><h2>Noutăți</h2><div id="news" class="article-list"><p class="muted">Se încarcă…</p></div></section>
   </div>
-  <section class="agenda-sources" aria-labelledby="agenda-sources-title">
-    <h2 id="agenda-sources-title">Agendele instituțiilor culturale</h2>
-    <div class="article-grid" id="agenda-sources"></div>
-  </section>
 </section>
 </div><div data-preview-page="resurse" hidden><section class="wrap page">
   <nav class="breadcrumbs" aria-label="Unde te afli"><a href="#acasa">Acasă</a><span aria-hidden="true">›</span><span>Resurse digitale</span></nav>
@@ -412,7 +424,8 @@ body.maintenance .maintenance-view{display:block!important}
 </div><div data-preview-page="dialog" hidden><section class="wrap page">
   <nav class="breadcrumbs" aria-label="Unde te afli"><a href="#acasa">Acasă</a><span aria-hidden="true">›</span><span>Dialog</span></nav>
   <div class="page-heading"><h1>Dialog</h1><p>Subiecte, opinii și propuneri publicate de administrator.</p></div>
-  <section class="panel" aria-labelledby="dialog-compose-title" style="margin-bottom:20px"><h2 id="dialog-compose-title">Spune-ți părerea</h2><p>Redactează un mesaj. Nu include date personale sau informații confidențiale.</p><label for="visitor-opinion" style="display:block;margin-top:12px;font-weight:650">Mesajul tău</label><textarea id="visitor-opinion" maxlength="4000" rows="5" placeholder="Scrie o opinie sau o propunere…" style="width:100%;margin:8px 0;padding:12px;font:inherit;border:1px solid #879c90;border-radius:6px;resize:vertical"></textarea><div class="article-links"><button class="button button-main" type="button" id="copy-opinion">Copiază mesajul</button><a class="button button-border" id="dialog-contact-link" target="_blank" rel="noopener noreferrer" hidden>Deschide canalul de trimitere</a></div><p class="muted" id="dialog-contact-status">Canalul de trimitere nu este încă configurat. Textul poate fi copiat; nu este transmis automat.</p><p id="opinion-status" role="status"></p></section>
+  <div id="chat-dialog-host"></div>
+  <section class="panel" aria-labelledby="dialog-compose-title" style="margin-bottom:20px"><h2 id="dialog-compose-title">Redactare pentru trimitere separată</h2><p>Redactează un mesaj pentru copiere sau trimitere prin canalul extern. Pentru publicare imediată folosește conversația publică de mai sus.</p><label for="visitor-opinion" style="display:block;margin-top:12px;font-weight:650">Mesajul tău</label><textarea id="visitor-opinion" maxlength="4000" rows="5" placeholder="Scrie o opinie sau o propunere…" style="width:100%;margin:8px 0;padding:12px;font:inherit;border:1px solid #879c90;border-radius:6px;resize:vertical"></textarea><div class="article-links"><button class="button button-main" type="button" id="copy-opinion">Copiază mesajul</button><a class="button button-border" id="dialog-contact-link" target="_blank" rel="noopener noreferrer" hidden>Deschide canalul de trimitere</a></div><p class="muted" id="dialog-contact-status">Canalul de trimitere nu este încă configurat. Textul poate fi copiat; nu este transmis automat.</p><p id="opinion-status" role="status"></p></section>
   <div id="rubrics" class="article-grid"><p class="muted">Se încarcă subiectele…</p></div>
 </section>
 </div><div data-preview-page="accesibilitate" hidden><section class="wrap page">
@@ -423,7 +436,7 @@ body.maintenance .maintenance-view{display:block!important}
 </div><div data-preview-page="confidentialitate" hidden><section class="wrap page">
   <nav class="breadcrumbs" aria-label="Unde te afli"><a href="#acasa">Acasă</a><span aria-hidden="true">›</span><span>Confidențialitate</span></nav>
   <div class="page-heading"><h1>Protecția datelor – GDPR</h1></div>
-  <div class="panel policy-main"><p>Acest proiect independent oferă informații și resurse. Nu trimite date personale prin rubrica Dialog.</p><h2>Solicitări privind datele personale</h2><p>Poți solicita informații despre prelucrarea datelor, accesul, rectificarea, ștergerea, restricționarea sau opoziția, în condițiile aplicabile.</p><p id="gdpr-public-status">Canalul dedicat nu este încă configurat.</p><p><a id="gdpr-public-link" hidden rel="noopener noreferrer" target="_blank" style="background:#19392e;color:white;padding:12px 16px;border-radius:6px;text-decoration:none">Deschide canalul pentru solicitări</a></p><p>Nu transmite CNP sau documente de identitate prin această platformă.</p><h2>Fotografii, filmări și LIVE</h2><p>Poți solicita informații despre materialele publicate în care apari, utilizând canalul de contact configurat.</p><section id="masurare"><h2>Statistica accesărilor</h2><p>Site-ul ține totaluri zilnice pe pagină, fără nume, e-mail, adresă IP sau istoric individual în statistici.</p><p>Opțional, poți accepta un cookie strict local cu un cod aleatoriu, valabil 30 de zile. Codul, ziua emiterii și ziua ultimei accesări apar doar în panoul privat. Îți poți retrage alegerea din subsolul oricărei pagini. Accesul la site rămâne liber.</p></section><p><a href="https://www.dataprotection.ro/">Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal</a></p></div>
+  <div class="panel policy-main"><p>Acest proiect independent oferă informații și resurse. Conversația publică este vizibilă tuturor. Pseudonimele, mesajele și documentele publicate sunt stocate pentru afișare. Nu publica date personale, parole ori documente confidențiale. Contactează administratorul pentru eliminarea conținutului.</p><h2>Solicitări privind datele personale</h2><p>Poți solicita informații despre prelucrarea datelor, accesul, rectificarea, ștergerea, restricționarea sau opoziția, în condițiile aplicabile.</p><p id="gdpr-public-status">Canalul dedicat nu este încă configurat.</p><p><a id="gdpr-public-link" hidden rel="noopener noreferrer" target="_blank" style="background:#19392e;color:white;padding:12px 16px;border-radius:6px;text-decoration:none">Deschide canalul pentru solicitări</a></p><p>Nu transmite CNP sau documente de identitate prin această platformă.</p><h2>Fotografii, filmări și LIVE</h2><p>Poți solicita informații despre materialele publicate în care apari, utilizând canalul de contact configurat.</p><section id="masurare"><h2>Statistica accesărilor</h2><p>Site-ul ține totaluri zilnice pe pagină, fără nume, e-mail, adresă IP sau istoric individual în statistici.</p><p>Opțional, poți accepta un cookie strict local cu un cod aleatoriu, valabil 30 de zile. Codul, ziua emiterii și ziua ultimei accesări apar doar în panoul privat. Îți poți retrage alegerea din subsolul oricărei pagini. Accesul la site rămâne liber.</p></section><p><a href="https://www.dataprotection.ro/">Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal</a></p></div>
 </section>
 </div></main>
 <footer class="footer">
@@ -452,11 +465,6 @@ body.maintenance .maintenance-view{display:block!important}
 const el = id => document.getElementById(id);
 const dayLabels = {luni:'Luni', marti:'Marți', miercuri:'Miercuri', joi:'Joi', vineri:'Vineri', sambata:'Sâmbătă', duminica:'Duminică'};
 const infoLabels = {intro:'Prezentare', services:'Servicii și acces', collections:'Colecții', activities:'Activități', notes:'Precizări'};
-const officialAgendas = [
-  {institution:'Agenda culturală din Bacău', title:'Ateliere, întâlniri și lansări în Bacău', source:'https://www.bjbacau.ro/'},
-  {institution:'Resurse culturale naționale', title:'Evenimente culturale', source:'https://bibnat.ro/evenimente-culturale/'},
-  {institution:'Muzeul Național de Artă Timișoara', title:'Expoziții și întâlniri cu arta', source:'https://mnart.museum/evenimente-culturale/'},
-];
 const menu = el('menu');
 const menuButton = el('menu-button');
 const compact = window.matchMedia('(max-width: 1120px)');
@@ -523,28 +531,31 @@ function todayInRomania() {
   return new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Bucharest',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 }
 
-function renderAgenda(events) {
+function renderEvents(events) {
   const today = todayInRomania();
   const upcoming = events.filter(item => (item.end_date || item.date) >= today).sort((a,b) => a.date.localeCompare(b.date));
   displayArticles('events', upcoming, 'event', true);
   displayArticles('events-past', events.filter(item => (item.end_date || item.date) < today), 'event');
-  const sources = el('agenda-sources');
-  if (sources) {
-    sources.replaceChildren(...officialAgendas.map(item => {
-      const card = node('article', 'article');
-      card.append(node('h3', '', item.institution), link(item.source, 'Vezi agenda ↗'));
-      return card;
-    }));
-  }
-  renderTicker(upcoming.filter(item => item.featured !== false).slice(0,8));
 }
 
-function renderTicker(upcoming) {
-  const strip = el('agenda-strip');
-  const title = el('agenda-headline');
-  const meta = el('agenda-meta');
-  const previous = el('agenda-prev'), next = el('agenda-next'), pause = el('agenda-pause');
-  const items = upcoming.length ? upcoming : officialAgendas;
+let stopTopicTicker = () => {};
+function renderTopicTicker(data) {
+  stopTopicTicker();
+  const strip = el('apostroafe-strip');
+  const title = el('apostroafe-headline');
+  const meta = el('apostroafe-meta');
+  const previous = el('apostroafe-prev'), next = el('apostroafe-next'), pause = el('apostroafe-pause');
+  const items = list(data.rubrics).filter(item => item && typeof item.title === 'string' && item.title.trim()).slice(0,8);
+  strip.hidden = false;
+  const controls = strip.querySelector('.apostroafe-controls');
+  controls.hidden = items.length < 2;
+  for (const control of [previous,next,pause]) control.disabled = items.length < 2;
+  if (!items.length) {
+    title.textContent = 'Spune-ți părerea în Dialog';
+    title.href = '#dialog';
+    meta.textContent = 'Nu sunt încă subiecte publicate.';
+    return;
+  }
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let paused = motion.matches;
   let index = 0;
@@ -552,10 +563,8 @@ function renderTicker(upcoming) {
   const render = () => {
     const item = items[index];
     title.textContent = item.title;
-    const slug = /^[A-Za-z0-9_-]{1,64}$/.test(item.id || '') ? item.id : '';
-    const details = '#noutati';
-    title.href = safeLink(item.source) || details;
-    meta.textContent = [formattedDate(item.date), item.institution].filter(Boolean).join(' · ');
+    title.href = '#dialog';
+    meta.textContent = 'Deschide Dialog pentru textul integral.';
   };
   const step = delta => {
     index = (index + delta + items.length) % items.length;
@@ -564,21 +573,25 @@ function renderTicker(upcoming) {
   const sync = () => {
     window.clearInterval(timer);
     pause.textContent = paused ? 'Pornește' : 'Pauză';
-    pause.setAttribute('aria-label', paused ? 'Pornește rotația agendei' : 'Pune rotația pe pauză');
+    pause.setAttribute('aria-label', paused ? 'Pornește rotația subiectelor' : 'Pune rotația pe pauză');
     if (!paused && items.length > 1) {
       timer = window.setInterval(() => {
         if (!strip.matches(':hover') && !strip.contains(document.activeElement) && !document.hidden) step(1);
       }, 8500);
     }
   };
-  previous.addEventListener('click', () => step(-1));
-  next.addEventListener('click', () => step(1));
-  pause.addEventListener('click', () => { paused = !paused; sync(); });
-  motion.addEventListener('change', () => { paused = motion.matches; sync(); });
-  strip.querySelector('.agenda-controls').hidden = items.length < 2;
+  const onMotion = () => { paused = motion.matches; sync(); };
+  previous.onclick = () => step(-1);
+  next.onclick = () => step(1);
+  pause.onclick = () => { paused = !paused; sync(); };
+  motion.addEventListener('change', onMotion);
+  stopTopicTicker = () => {
+    window.clearInterval(timer);
+    previous.onclick = next.onclick = pause.onclick = null;
+    motion.removeEventListener('change', onMotion);
+  };
   render();
   sync();
-  strip.hidden = false;
 }
 
 function displayArticles(id, entries, kind, chronological = false) {
@@ -984,7 +997,8 @@ async function loadPublicData() {
     const news = list(data.news), events = list(data.events);
     displayArticles('home-news', [...news.map(item => ({...item, kind:'news'})), ...events.map(item => ({...item, kind:'event'}))], 'mixed');
     displayArticles('news', news, 'news');
-    renderAgenda(events);
+    renderEvents(events);
+    renderTopicTicker(data);
     displayArticles('resources', list(data.resources), 'resource');
     renderProgram(data.program);
     renderInfo(data.public_info);
@@ -1000,6 +1014,8 @@ async function loadPublicData() {
 
       displayArticles('home-news', [], 'mixed');
       displayArticles('news', [], 'news');
+      renderEvents([]);
+      renderTopicTicker({rubrics:[]});
       displayArticles('resources', [], 'resource');
     }
     const warning = el('sync-alert');
@@ -1009,7 +1025,7 @@ async function loadPublicData() {
       if (el(id)) empty(el(id), 'Informațiile nu se pot încărca acum. Încearcă din nou mai târziu.');
     }
     console.warn('Nu se pot încărca datele platformei:', error.message);
-  } finally { document.documentElement.classList.remove('sync-loading'); }
+  } finally { document.documentElement.classList.remove('sync-loading'); window.DialogSocial?.publicRefresh(); }
 }
 // Toate paginile folosesc aceeași bază de date. Modificările online sunt preluate
 // la următoarea verificare; reîncărcarea evită multiplicarea ascultătorilor din UI.
@@ -1048,6 +1064,8 @@ function showPreviewPage() {
   if (requested === 'continut') return;
   const active = previewPages.some(view => view.dataset.previewPage === requested) ? requested : 'acasa';
   for (const view of previewPages) view.hidden = view.dataset.previewPage !== active;
+  const chat=el('chat-public'),host=el(active==='dialog'?'chat-dialog-host':'chat-home-host');if(chat&&host&&chat.parentElement!==host)host.append(chat);
+  window.DialogSocial?.publicRefresh();
   for (const link of document.querySelectorAll('#menu a')) {
     if (link.hash === '#' + active) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
@@ -1059,5 +1077,6 @@ window.addEventListener('hashchange',showPreviewPage);
 showPreviewPage();
 
 </script>
+<script src="./dialog-social.js"></script>
 </body>
 </html>

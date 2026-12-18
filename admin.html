@@ -78,10 +78,10 @@ dialog{border:1px solid var(--line);border-radius:11px;padding:0;width:min(720px
 <style>#gallery-tools[hidden],#gallery-file-wrap[hidden],#dynamic-fields label[hidden],#gallery-preview[hidden]{display:none!important}#gallery-tools{margin-top:14px;display:grid;gap:10px}</style></head>
 <body>
 <header class="top"><div class="top-in"><div><small>Administrarea proiectului</small><strong>BRUSTUROASA OFF-ICIAL</strong></div><div class="actions"><button id="logout-button" class="btn" type="button" hidden>Deconectare</button><a href="./index.html" target="_blank" rel="noopener">Deschide platforma publică ↗</a></div></div></header>
-<section class="login-gate" id="login-gate" aria-label="Conectare administrator">
- <h2>Autentificare administrator</h2>
+<section class="login-gate" id="login-gate" aria-label="Autentificare BRUSTUROASA OFF-ICIAL">
+ <h2>Autentificare BRUSTUROASA OFF-ICIAL</h2>
  <p class="status" id="security-setup" role="status" hidden>Administrarea este blocată până la configurarea securizată a contului în Supabase. Platforma publică rămâne disponibil.</p>
- <p class="hint">Accesul este permis numai conturilor autorizate.</p>
+ <p class="hint">Administrarea platformei independente este permisă numai conturilor autorizate.</p>
  <form id="login-form" hidden>
   <label><span>Adresă e-mail</span></label>
   <div class="email-mask-wrap">
@@ -108,6 +108,7 @@ dialog{border:1px solid var(--line);border-radius:11px;padding:0;width:min(720px
 <button type="button" class="navbtn" id="share-institutions">✉ Trimite către instituții</button><button type="button" class="navbtn" data-tab="media">🎬 Filmări și videoclipuri</button>
 <button type="button" class="navbtn" data-tab="live">🔴 Transmisiuni LIVE</button>
 <button type="button" class="navbtn active" data-tab="rubrics">Dialog <span class="count" id="n-rubrics"></span></button>
+<button type="button" class="navbtn" data-tab="social">Conversație publică</button>
 <p class="label">Platformă</p><button type="button" class="navbtn" data-tab="settings">Program și prezentare</button>
 <button type="button" class="navbtn" data-tab="gdpr">Protecția datelor – GDPR</button><p class="label">NeuroForm</p><button type="button" class="navbtn" data-tab="neuroform">Asistent și dezvoltare</button><p class="label">Publicare</p><button type="button" class="navbtn" data-tab="publish">Salvare și publicare</button>
 </aside>
@@ -126,6 +127,7 @@ Doar persoanele cu drepturi în depozit pot publica schimbările. Nu există o c
 </div>
 </section>
 <section class="cards" aria-label="Situație"><div class="stat"><b id="stat-news">0</b><span>Noutăți</span></div><div class="stat"><b id="stat-events">0</b><span>Evenimente</span></div><div class="stat"><b id="stat-resources">0</b><span>Resurse electronice</span></div></section>
+<section class="panel" id="social-admin-panel" hidden><div class="panel-heading"><div><h2>Conversație publică</h2><p class="hint">Mesajele apar imediat pentru toți. Ascunde, reafișează sau șterge conținutul dacă este necesar. Documentele nu se deschid automat.</p></div><button type="button" class="btn" id="social-admin-refresh">Actualizează</button></div><div class="actions"><button type="button" class="btn" id="social-admin-older" disabled>Mesaje mai vechi</button><button type="button" class="btn" id="social-admin-recent" hidden>Mesaje recente</button></div><p id="social-admin-status" role="status" class="hint"></p><div id="social-admin-list" class="box-stack"></div></section>
 <section class="panel" id="neuroform-panel" hidden><h2>NeuroForm · Asistent și dezvoltare</h2><p class="hint">Cercetare locală în conținutul platformei și fișele legislative documentate. Nu introduceți date personale. Deschiderea unei căutări externe transmite termenii furnizorului ales. Dictarea poate utiliza serviciul vocal al browserului. Rezultatele nu sunt consultanță juridică. Publicarea folosește fluxul existent.</p><form id="nf-admin-form"><label>Întrebare sau cuvinte-cheie<input id="nf-admin-query" maxlength="300" required></label><button class="btn primary">Caută</button><button class="btn" type="button" id="nf-admin-voice">Dictează</button><button class="btn" type="button" id="nf-admin-speak">Citește</button></form><p id="nf-admin-voice-status" role="status"></p><div id="nf-admin-results" aria-live="polite"></div><div class="actions"><button class="btn" type="button" id="nf-genesis">Creează rubrică</button><button class="btn" type="button" id="nf-chronos">Creează eveniment</button><button class="btn" type="button" id="nf-horizon">Surse parteneriate</button><a href="./neuroform/" target="_blank" rel="noopener noreferrer">Portal public NeuroForm</a></div><p>Dosarele private, Atlas și Phoenix se păstrează în aplicația locală separată; nu se publică pe GitHub.</p></section><section class="panel" id="records-panel"><div class="panel-heading"><div><h2 id="section-heading">Dialog</h2><p class="hint" id="section-description">Redactează subiecte, opinii și propuneri.</p></div><button type="button" class="btn primary" id="add-record">+ Adaugă</button></div>
 <section class="box-stack" id="dialog-inline-editor" hidden style="margin:15px 0 20px"><h3 id="dialog-editor-title">Redactează un subiect nou</h3><form id="dialog-inline-form" class="box-stack"><label><span>Titlu</span><input id="dialog-topic-title" required maxlength="200" placeholder="Titlul subiectului"></label><label><span>Text de redactat</span><textarea id="dialog-topic-body" required rows="7" maxlength="20000" placeholder="Scrie textul aici…"></textarea></label><div class="fieldgrid"><label><span>Link opțional (HTTPS)</span><input id="dialog-topic-source" type="url" placeholder="https://..."></label><label><span>Textul legăturii</span><input id="dialog-topic-link-label" maxlength="180"></label></div><div class="actions"><button type="button" class="btn" id="dialog-new">Subiect nou</button><button type="submit" class="btn">Salvează în draft</button><button type="submit" class="btn primary" data-publish="yes">Salvează și publică</button></div><p id="dialog-editor-status" role="status"></p></form><hr><h3>Canal public pentru opinii</h3><p class="hint">Textul redactat de vizitatori rămâne la ei. Configurează un formular HTTPS extern, dacă dorești să primești mesaje printr-un canal real.</p><form id="dialog-contact-form" class="box-stack"><label class="check"><input type="checkbox" id="dialog-contact-enabled"><span>Activează legătura pentru trimitere</span></label><label><span>Adresa HTTPS a formularului extern</span><input type="url" id="dialog-contact-url" placeholder="https://..."></label><button type="submit" class="btn">Salvează canalul în draft</button><p id="dialog-contact-save-status" role="status"></p></form><hr><h3>Subiecte existente</h3></section>
 <div class="actions"><input type="search" id="search-records" placeholder="Caută în această secțiune" aria-label="Caută înregistrări" style="max-width:420px"><span class="small" id="record-count"></span></div><div id="records"></div></section>
@@ -198,7 +200,7 @@ const schemas = {
  events:{title:'Evenimente',desc:'Ateliere, întâlniri, expoziții și alte activități.',fields:[['title','Titlul evenimentului','text',1],['date','Data începerii','date',1],['end_date','Data încheierii','date'],['time','Ora','text'],['place','Locul','text'],['institution','Organizator','text'],['category','Categorie','text'],['body','Descriere','textarea'],['source','Link către anunț (https://)','url'],['featured','Apare în agenda culturală','checkbox']]},
  resources:{title:'Resurse digitale',desc:'Resurse digitale și legături autorizate.',fields:[['title','Titlu','text',1],['author','Autor','text'],['date','Data','date'],['body','Descriere','textarea'],['source','Sursa originală (https://)','url'],['romanian_source','Versiune în limba română (https://)','url']]},
  gallery:{title:'Galerie foto',desc:'Alege una sau mai multe fotografii din calculator pentru același eveniment sau introdu adresa HTTPS a unei imagini publice.',fields:[['title','Titlul fotografiei','text',1],['description','Descriere / text alternativ','textarea'],['url','URL public imagine (https://)','url']]},
- rubrics:{title:'Dialog',desc:'Redactează și publică subiecte, opinii și propuneri.',fields:[['title','Titlu','text',1],['body','Text de redactat','textarea',1],['source','Link opțional (https://)','url'],['link_label','Textul legăturii','text']]}
+ rubrics:{title:'Dialog',desc:'Redactează și publică subiecte, opinii și propuneri. Titlurile publicate apar și în banda D\'ale Brusturoasei.',fields:[['title','Titlu','text',1],['body','Text de redactat','textarea',1],['source','Link opțional (https://)','url'],['link_label','Textul legăturii','text']]}
 };
 const days={luni:'Luni',marti:'Marți',miercuri:'Miercuri',joi:'Joi',vineri:'Vineri',sambata:'Sâmbătă',duminica:'Duminică'};
 const info={intro:'Prezentare',services:'Servicii și acces',collections:'Colecții',activities:'Activități',notes:'Precizări'};
@@ -253,6 +255,7 @@ function gdprSafeUrl(value){try{const u=new URL(String(value||'').trim());return
 function populateGdpr(){const config=data.gdpr||{};const url=config.scope==='independent-v1'?gdprSafeUrl(config.url):'';$('gdpr-enabled').checked=config.enabled===true&&!!url;$('gdpr-url').value=url;const link=$('gdpr-admin-link');link.hidden=!$('gdpr-enabled').checked; if(!link.hidden)link.href=url;else link.removeAttribute('href');}
 $('gdpr-save').onclick=async()=>{if(!isEditorAuthenticated||!cloud.enabled||!cloud.hasSession)return notify('Autentificare necesară.');if($('publish-online').disabled)return notify('Publicarea nu este disponibilă momentan.');const enabled=$('gdpr-enabled').checked;const raw=$('gdpr-url').value.trim();const url=gdprSafeUrl(raw);const status=$('gdpr-status');if((raw&&!url)||(enabled&&!url)){status.textContent='Introduceți un link HTTPS valid, dedicat proiectului.';return;}if(!confirm('Publici setările GDPR și toate celelalte modificări din draft?'))return;data.gdpr={enabled,url,scope:'independent-v1'};if(!markSaved()){status.textContent='Salvarea draftului a eșuat.';return;}const btn=$('gdpr-save');btn.disabled=true;status.textContent='Se publică…';$('publish-result').textContent='';try{await $('publish-online').onclick();status.textContent=$('publish-result').textContent||'Publicarea nu a fost confirmată.';}finally{btn.disabled=false;}};
 function render(){for(const b of document.querySelectorAll('.navbtn[data-tab]')){b.classList.toggle('active',b.dataset.tab===active);b.setAttribute('aria-current',b.dataset.tab===active?'page':'false');}
+ $('social-admin-panel').hidden=active!=='social';if(active==='social')window.DialogSocial?.adminRefresh();
  $('gdpr-panel').hidden=active!=='gdpr';$('neuroform-panel').hidden=active!=='neuroform'; const records=!!schemas[active];$('records-panel').hidden=!records;$('dialog-inline-editor').hidden=active!=='rubrics';$('settings-panel').hidden=active!=='settings';$('publish-panel').hidden=active!=='publish';$('media-panel').hidden=active!=='media';$('live-panel').hidden=active!=='live';
  if(records){$('section-heading').textContent=schemas[active].title;$('section-description').textContent=schemas[active].desc;$('search-records').value='';renderRecords();}
  if(active==='rubrics')populateDialogContact();if(active==='gdpr')populateGdpr();if(active==='settings')populateSettings();if(active==='media')renderVideoList();if(active==='live')populateLiveForm();}
@@ -354,7 +357,7 @@ function updateMaintenancePanel(value){
 }
 function setAuthenticated(enabled){
  const ok=!!(enabled && cloud && cloud.enabled);
- isEditorAuthenticated=ok;
+ isEditorAuthenticated=ok;if(!ok)window.DialogSocial?.adminClear();
  $('admin-layout').hidden=!ok;
  $('login-gate').hidden=ok;
  $('logout-button').hidden=!ok;
@@ -669,4 +672,4 @@ if(cloud.enabled){
  $('login-form').hidden=true;
 }
 </script>
-<script src="./neuroform/admin-bridge.js"></script></body></html>
+<script src="./neuroform/admin-bridge.js"></script><script src="./dialog-social.js"></script></body></html>
